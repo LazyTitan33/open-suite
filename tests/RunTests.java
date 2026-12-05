@@ -71,6 +71,8 @@ public final class RunTests {
         new opensuite.ui.RestartTest().run();
         new opensuite.ui.EditorKeysTest().run();
         new opensuite.ui.PrettyPrintTest().run();
+        new opensuite.repeater.RepeaterTabsTest().run();
+        new opensuite.repeater.WebSocketTabTest().run();
         new opensuite.target.LinkFinderTest().run();
         new opensuite.intruder.AttackFileTest().run();
         new opensuite.intruder.AttackFilterTest().run();

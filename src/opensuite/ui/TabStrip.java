@@ -44,23 +44,28 @@ public final class TabStrip {
         // A pill is its title plus room for the close mark, whether or not the
         // mark is showing: only the selected tab shows it, and the others centre
         // their title in the same width.
+        JLabel dot = new JLabel();
+        dot.setName(GROUP_DOT);
+        dot.setVisible(false);
         JPanel head = new JPanel(null) {
             @Override public Dimension getPreferredSize() {
-                return new Dimension(Math.max(44, l.getPreferredSize().width + 37), opensuite.ui.theme.PillTabbedPaneUI.HEIGHT);
+                return new Dimension(Math.max(44, l.getPreferredSize().width + 37 + (dot.isVisible() ? 9 : 0)), opensuite.ui.theme.PillTabbedPaneUI.HEIGHT);
             }
             @Override public void doLayout() {
                 boolean sel = tabs.indexOfTabComponent(this) == tabs.getSelectedIndex();
                 Dimension d = l.getPreferredSize();
                 int h = getHeight(), w = getWidth();
                 x.setVisible(sel);
-                l.setBounds(sel ? 7 : (w - d.width) / 2 - 1, (h - 3 - d.height) / 2 + 2, d.width, d.height);
+                l.setBounds(sel ? (dot.isVisible() ? 15 : 7) : (w - d.width) / 2 - 1, (h - 3 - d.height) / 2 + 2, d.width, d.height);
                 Dimension xd = x.getPreferredSize();
                 x.setBounds(w - 17, 9, xd.width, xd.height);
+                if (dot.isVisible()) dot.setBounds(7, (h - 3 - 6) / 2 + 2, 6, 6);
             }
         };
         head.setOpaque(false);
         head.add(l);
         head.add(x);
+        head.add(dot);
         if (tabs.getClientProperty(SELECTION_KEY) == null) {
             tabs.putClientProperty(SELECTION_KEY, Boolean.TRUE);
             tabs.addChangeListener(e -> {
@@ -99,6 +104,41 @@ public final class TabStrip {
     private static final String MENU_KEY = "opensuite.tabMenu";
     private static final String SELECTION_KEY = "opensuite.tabSelection";
     private static final String RENAME_KEY = "opensuite.tabRename";
+    private static final String GROUP_DOT = "opensuite.groupDot";
+
+    /**
+     * Show a group's colour as a dot on a tab's pill, or take it away when
+     * {@code color} is null. The tab's title is left as it is.
+     */
+    public static void setGroupDot(JTabbedPane tabs, int index, Color color, String tip) {
+        if (index < 0 || index >= tabs.getTabCount()) return;
+        if (!(tabs.getTabComponentAt(index) instanceof JPanel head)) return;
+        for (Component c : head.getComponents()) {
+            if (c instanceof JLabel l && GROUP_DOT.equals(l.getName())) {
+                l.setVisible(color != null);
+                l.setIcon(color == null ? null : groupDot(color));
+                l.setToolTipText(tip);
+                head.revalidate();
+                head.repaint();
+                tabs.revalidate();
+                return;
+            }
+        }
+    }
+
+    private static Icon groupDot(Color color) {
+        return new Icon() {
+            @Override public int getIconWidth() { return 6; }
+            @Override public int getIconHeight() { return 6; }
+            @Override public void paintIcon(Component c, Graphics g, int x, int y) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(color);
+                g2.fillOval(x, y, 6, 6);
+                g2.dispose();
+            }
+        };
+    }
 
     @SuppressWarnings("unchecked")
     private static Object apply(java.util.function.Function<?, ?> fn, Component comp) {
@@ -126,7 +166,7 @@ public final class TabStrip {
         tabs.setTitleAt(index, title);
         if (tabs.getTabComponentAt(index) instanceof JPanel head) {
             for (Component c : head.getComponents()) {
-                if (c instanceof JLabel l) { l.setText(title); break; }
+                if (c instanceof JLabel l && !GROUP_DOT.equals(l.getName())) { l.setText(title); break; }
             }
             head.revalidate();
         }
@@ -148,6 +188,15 @@ public final class TabStrip {
      * runs when the "+" tab is chosen; the new tab is expected to select itself.
      */
     public static JComponent wrap(JTabbedPane tabs, Runnable onNew) {
+        return wrap(tabs, onNew, null);
+    }
+
+    /**
+     * As {@link #wrap(JTabbedPane, Runnable)}, but when {@code plusMenu} is
+     * given, choosing "+" shows its menu instead of opening a tab, and the item
+     * chosen does the work. The tab that was in front is selected again.
+     */
+    public static JComponent wrap(JTabbedPane tabs, Runnable onNew, java.util.function.Supplier<JPopupMenu> plusMenu) {
         // The "+" tab stays last; choosing it opens a new tab instead.
         JPanel plusBody = new JPanel();
         tabs.addTab("+", plusBody);
@@ -159,21 +208,33 @@ public final class TabStrip {
         JLabel plus = new JLabel(Glyphs.trimmed(Glyphs.plus(15, Theme.TEXT)));
         plus.setBorder(BorderFactory.createEmptyBorder(0, 4, 0, 4));
         tabs.setTabComponentAt(tabs.getTabCount() - 1, plus);
+        // What was in front before "+" was chosen, so a menu can put it back.
+        Component[] wasInFront = new Component[1];
         tabs.addChangeListener(e -> {
             int i = tabs.getSelectedIndex();
-            if (i >= 0 && tabs.getComponentAt(i) == plusBody) {
-                SwingUtilities.invokeLater(() -> {
-                    onNew.run();
-                    // Keep "+" last.
+            if (i < 0) return;
+            if (tabs.getComponentAt(i) != plusBody) { wasInFront[0] = tabs.getComponentAt(i); return; }
+            Component back = wasInFront[0];
+            SwingUtilities.invokeLater(() -> {
+                if (plusMenu != null) {
                     int p = tabs.indexOfComponent(plusBody);
-                    if (p >= 0 && p != tabs.getTabCount() - 1) {
-                        tabs.remove(p);
-                        tabs.addTab("+", plusBody);
-                        tabs.setTabComponentAt(tabs.getTabCount() - 1, plus);
-                    }
-                    if (tabs.getSelectedComponent() == plusBody && tabs.getTabCount() > 1) tabs.setSelectedIndex(tabs.getTabCount() - 2);
-                });
-            }
+                    java.awt.Rectangle r = p < 0 ? null : tabs.getBoundsAt(p);
+                    JPopupMenu m = plusMenu.get();
+                    if (m != null && r != null && tabs.isShowing()) m.show(tabs, r.x, r.y + r.height);
+                    // Opening the menu adds nothing: go back to the tab that was shown.
+                    if (back != null && back.getParent() == tabs) tabs.setSelectedComponent(back);
+                } else {
+                    onNew.run();
+                }
+                // Keep "+" last.
+                int p = tabs.indexOfComponent(plusBody);
+                if (p >= 0 && p != tabs.getTabCount() - 1) {
+                    tabs.remove(p);
+                    tabs.addTab("+", plusBody);
+                    tabs.setTabComponentAt(tabs.getTabCount() - 1, plus);
+                }
+                if (tabs.getSelectedComponent() == plusBody && tabs.getTabCount() > 1) tabs.setSelectedIndex(tabs.getTabCount() - 2);
+            });
         });
         // Any tab added later also keeps "+" at the end.
         tabs.addContainerListener(new java.awt.event.ContainerAdapter() {

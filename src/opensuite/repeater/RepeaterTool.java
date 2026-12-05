@@ -38,6 +38,7 @@ public class RepeaterTool implements ToolModule {
         // Remember a closed tab's request so it can be reopened.
         tabs.addContainerListener(new java.awt.event.ContainerAdapter() {
             @Override public void componentRemoved(java.awt.event.ContainerEvent e) {
+                groupOf.remove(e.getChild());
                 if (restoring || !(e.getChild() instanceof RepeaterTab t)) return;
                 closed.push(new Closed(t.service(), t.reqEditor.bytes()));
                 while (closed.size() > 20) closed.removeLast();
@@ -49,6 +50,51 @@ public class RepeaterTool implements ToolModule {
     private record Closed(HttpService svc, byte[] request) {}
     private final java.util.ArrayDeque<Closed> closed = new java.util.ArrayDeque<>();
     private boolean restoring;
+
+    /** A named set of tabs, shown by a coloured dot on each member's pill. */
+    private static final class TabGroup {
+        final String name;
+        final Color color;
+        TabGroup(String name, Color color) { this.name = name; this.color = color; }
+    }
+
+    /** Colours new groups take, in turn. */
+    private static final Color[] GROUP_COLORS = {
+            new Color(0xEC, 0x67, 0x3A), new Color(0x26, 0x64, 0x9D), new Color(0x2E, 0x7D, 0x32),
+            new Color(0x7B, 0x1F, 0xA2), new Color(0xB0, 0x6A, 0x00), new Color(0x00, 0x83, 0x8F)};
+    private final java.util.List<TabGroup> groups = new java.util.ArrayList<>();
+    private final java.util.Map<Component, TabGroup> groupOf = new java.util.HashMap<>();
+
+    /** A new named group, joined by the tab in front so the dot shows at once. */
+    private void newTabGroup() {
+        String name = JOptionPane.showInputDialog(ctx.frame(), "Name of the new tab group", "Group " + (groups.size() + 1));
+        if (name == null || name.isBlank()) return;
+        TabGroup g = new TabGroup(name.trim(), GROUP_COLORS[groups.size() % GROUP_COLORS.length]);
+        groups.add(g);
+        Component front = tabs.getSelectedComponent();
+        if (front instanceof RepeaterTab || front instanceof WebSocketTab) joinGroup(g, front);
+    }
+
+    private void joinGroup(TabGroup g, Component tab) { groupOf.put(tab, g); showGroupDot(tab); }
+
+    private void leaveGroup(Component tab) { groupOf.remove(tab); showGroupDot(tab); }
+
+    private void showGroupDot(Component tab) {
+        TabGroup g = groupOf.get(tab);
+        opensuite.ui.TabStrip.setGroupDot(tabs, tabs.indexOfComponent(tab),
+                g == null ? null : g.color, g == null ? null : "Tab group: " + g.name);
+    }
+
+    /** Close every tab of a group, and the group itself. */
+    private void closeGroup(TabGroup g) {
+        for (Component c : new java.util.ArrayList<>(groupOf.keySet())) {
+            if (groupOf.get(c) != g) continue;
+            int i = tabs.indexOfComponent(c);
+            if (i >= 0 && opensuite.ui.TabStrip.count(tabs) > 1) tabs.remove(i);
+            else leaveGroup(c);
+        }
+        groups.remove(g);
+    }
 
     private void renameTab(int i) {
         if (i < 0) return;
@@ -109,6 +155,12 @@ public class RepeaterTool implements ToolModule {
     /** The right-click menu of one tab's header. */
     private JPopupMenu tabMenu(Component c) {
         JPopupMenu m = new JPopupMenu();
+        if (c instanceof WebSocketTab) {
+            add(m, "Close tab", () -> tabs.remove(c));
+            m.addSeparator();
+            add(m, "Close all tabs", this::closeAllTabs);
+            return m;
+        }
         if (!(c instanceof RepeaterTab tab)) return m;
         int index = tabs.indexOfComponent(tab);
         add(m, "Rename tab", () -> renameTab(index));
@@ -130,6 +182,23 @@ public class RepeaterTool implements ToolModule {
         left.setEnabled(index > 0);
         right.setEnabled(index < requestTabs().size() - 1);
         reopen.setEnabled(!closed.isEmpty());
+        if (!groups.isEmpty()) {
+            m.addSeparator();
+            JMenu join = new JMenu("Add to tab group");
+            join.setFont(Ui.PLAIN);
+            for (TabGroup g : groups) {
+                JMenuItem mi = new JMenuItem(g.name);
+                mi.setFont(Ui.PLAIN);
+                mi.addActionListener(e -> joinGroup(g, tab));
+                join.add(mi);
+            }
+            m.add(join);
+        }
+        TabGroup mine = groupOf.get(tab);
+        if (mine != null) {
+            add(m, "Remove from tab group", () -> leaveGroup(tab));
+            add(m, "Close tab group", () -> closeGroup(mine));
+        }
         return m;
     }
 
@@ -147,7 +216,7 @@ public class RepeaterTool implements ToolModule {
         boolean fresh = tabs.getTabCount() == 0 && ctx != null && !ctx.settings().getBool(INTRO_HIDDEN, false);
         if (tabs.getTabCount() == 0) newBlankTab();
         pages.setOpaque(false);
-        pages.add(opensuite.ui.TabStrip.wrap(tabs, () -> newBlankTab()), "tabs");
+        pages.add(opensuite.ui.TabStrip.wrap(tabs, () -> newBlankTab(), this::plusMenu), "tabs");
         pages.add(new opensuite.ui.ToolIntro("Repeater",
                 "Modify and resend individual requests to test how the server's response changes based on your input.",
                 opensuite.ui.ToolIntro.arrows(), 51, 268, this::closeIntro, () -> {
@@ -175,7 +244,8 @@ public class RepeaterTool implements ToolModule {
     @Override public java.io.Serializable saveState() {
         java.util.ArrayList<TabState> out = new java.util.ArrayList<>();
         for (int i = 0; i < tabs.getTabCount(); i++) {
-            if (tabs.getComponentAt(i) instanceof RepeaterTab rt) {
+            Component shown = tabs.getComponentAt(i);
+            if (shown instanceof RepeaterTab rt) {
                 TabState s = new TabState();
                 s.title = tabs.getTitleAt(i);
                 s.host = rt.hostField.getText();
@@ -183,6 +253,14 @@ public class RepeaterTool implements ToolModule {
                 s.secure = rt.sslBox.isSelected();
                 s.req = rt.reqEditor.message().raw();
                 s.resp = rt.respEditor.message().raw();
+                s.next = counter.get();
+                out.add(s);
+            } else if (shown instanceof WebSocketTab wt) {
+                TabState s = new TabState();
+                s.title = tabs.getTitleAt(i);
+                s.webSocket = true;
+                s.wsUrl = wt.url();
+                s.wsTranscript = wt.transcript();
                 s.next = counter.get();
                 out.add(s);
             }
@@ -193,12 +271,17 @@ public class RepeaterTool implements ToolModule {
     @Override public void restoreState(java.io.Serializable state) {
         if (!(state instanceof java.util.List<?> list) || list.isEmpty()) return;
         restoring = true;
-        try { tabs.removeAll(); } finally { restoring = false; }
+        try {
+            // Keep the "+" tab: it belongs to the strip, not to the project.
+            for (int i = tabs.getTabCount() - 1; i >= 0; i--) {
+                if (!"+".equals(tabs.getTitleAt(i))) tabs.remove(i);
+            }
+        } finally { restoring = false; }
+        groups.clear();
+        groupOf.clear();
         int next = 0;
         for (Object o : list) {
             if (!(o instanceof TabState s)) continue;
-            HttpService svc = new HttpService(s.host == null ? "127.0.0.1" : s.host, s.port, s.secure);
-            newTab(svc, new HttpMessage(s.req == null ? new byte[0] : s.req), s.title);
             // Continue numbering where the project left off. A project saved
             // before the counter was kept falls back to its numbered titles.
             next = Math.max(next, s.next);
@@ -206,7 +289,16 @@ public class RepeaterTool implements ToolModule {
                 try { next = Math.max(next, Integer.parseInt(s.title.trim())); }
                 catch (NumberFormatException renamed) { }
             }
-            if (tabs.getComponentAt(tabs.getTabCount() - 1) instanceof RepeaterTab rt
+            if (s.webSocket) {
+                WebSocketTab wt = new WebSocketTab(s.wsUrl);
+                wt.setTranscript(s.wsTranscript);
+                addTab(s.title == null || s.title.isBlank() ? String.valueOf(counter.incrementAndGet()) : s.title, wt);
+                continue;
+            }
+            HttpService svc = new HttpService(s.host == null ? "127.0.0.1" : s.host, s.port, s.secure);
+            newTab(svc, new HttpMessage(s.req == null ? new byte[0] : s.req), s.title);
+            // The tab just made is the one in front; the "+" may follow it.
+            if (tabs.getSelectedComponent() instanceof RepeaterTab rt
                     && s.resp != null && s.resp.length > 0) {
                 rt.respEditor.setMessage(svc, new HttpMessage(s.resp), rt.reqEditor.message());
             }
@@ -217,6 +309,8 @@ public class RepeaterTool implements ToolModule {
     private static final class TabState implements java.io.Serializable {
         private static final long serialVersionUID = 1L;
         String title; String host; int port; boolean secure; byte[] req; byte[] resp;
+        /** A WebSocket tab, with its URL and transcript, kept instead of an HTTP request. */
+        boolean webSocket; String wsUrl; String wsTranscript;
         /** The tab counter as it stood, so numbering continues when the project is opened again. */
         int next;
     }
@@ -278,10 +372,51 @@ public class RepeaterTool implements ToolModule {
         if (req == null) req = new HttpMessage(Bytes.bytes("GET / HTTP/1.1\r\nHost: " + svc.host() + "\r\n\r\n"));
         RepeaterTab tab = new RepeaterTab(svc, req);
         String title = caption != null && !caption.isBlank() ? caption : String.valueOf(counter.incrementAndGet());
+        addTab(title, tab);
+    }
+
+    /** Add a tab to the strip with its close mark, and bring it to the front. */
+    private void addTab(String title, Component tab) {
         closeIntro();
         tabs.addTab(title, tab);
         opensuite.ui.TabStrip.closable(tabs, tabs.indexOfComponent(tab));
         tabs.setSelectedComponent(tab);
+    }
+
+    /** A WebSocket tab, its URL seeded from the HTTP tab in front when there is one. */
+    private void newWebSocketTab() {
+        String url = "ws://";
+        if (tabs.getSelectedComponent() instanceof RepeaterTab t) {
+            String host = t.hostField.getText().trim();
+            if (!host.isEmpty()) {
+                String port = t.portField.getText().trim();
+                boolean defPort = (t.sslBox.isSelected() && "443".equals(port)) || (!t.sslBox.isSelected() && "80".equals(port));
+                url = (t.sslBox.isSelected() ? "wss://" : "ws://") + host + (defPort ? "" : ":" + port) + "/";
+            }
+        }
+        addTab(String.valueOf(counter.incrementAndGet()), new WebSocketTab(url));
+    }
+
+    /** The menu of the "+" tab: what can be opened, and what can be done to the strip. */
+    private JPopupMenu plusMenu() {
+        JPopupMenu m = new JPopupMenu();
+        add(m, "New HTTP tab", this::newBlankTab);
+        add(m, "New WebSocket tab", this::newWebSocketTab);
+        add(m, "New tab group", this::newTabGroup);
+        m.addSeparator();
+        add(m, "Close all tabs", this::closeAllTabs);
+        JMenuItem reopen = add(m, "Reopen closed tab", this::reopenClosed);
+        reopen.setEnabled(!closed.isEmpty());
+        return m;
+    }
+
+    /** Close every request tab, leaving one blank one, as the "+" menu's item does. */
+    private void closeAllTabs() {
+        for (int i = tabs.getTabCount() - 1; i >= 0; i--) {
+            Component c = tabs.getComponentAt(i);
+            if (c instanceof RepeaterTab || c instanceof WebSocketTab) tabs.remove(i);
+        }
+        newBlankTab();
     }
 
     private class RepeaterTab extends JPanel {
