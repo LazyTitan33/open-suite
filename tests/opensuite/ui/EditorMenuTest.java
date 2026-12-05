@@ -76,5 +76,22 @@ public final class EditorMenuTest {
             Expect.isTrue(MessageEditor.requestFor("two words") == null, "not an address");
             Expect.isTrue(MessageEditor.requestFor("ftp://a.test/") == null, "not http");
         });
+
+        Harness.test("Format body re-indents JSON in place and updates Content-Length", () -> {
+            String[] got = new String[2];
+            try {
+                javax.swing.SwingUtilities.invokeAndWait(() -> {
+                    MessageEditor ed = new MessageEditor(null, MessageEditor.REQUEST, true);
+                    ed.setMessage(new HttpService("a.test", 443, true), new HttpMessage(Bytes.bytes(
+                            "POST /p HTTP/1.1\r\nHost: a.test\r\nContent-Type: application/json\r\nContent-Length: 7\r\n\r\n{\"a\":1}")));
+                    ed.formatBody();
+                    HttpMessage after = new HttpMessage(ed.bytes());
+                    got[0] = after.bodyText();
+                    got[1] = after.header("Content-Length");
+                });
+            } catch (Exception e) { throw new RuntimeException(e); }
+            Expect.equal(got[0], "{\n  \"a\":1\n}", "the body is laid out");
+            Expect.equal(got[1], String.valueOf("{\n  \"a\":1\n}".length()), "Content-Length follows the new body");
+        });
     }
 }

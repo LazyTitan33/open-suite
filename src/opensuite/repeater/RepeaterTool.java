@@ -669,6 +669,10 @@ public class RepeaterTool implements ToolModule {
                 return;
             }
             HttpMode chosen = (HttpMode) modeCombo.getSelectedItem();
+            // A JSON (or XML) request body is laid out before it goes, so what
+            // is sent is what the editor shows, readable: Send and Ctrl+Space
+            // both come through here.
+            reqEditor.formatBody();
             byte[] typed = reqEditor.bytes();
             if (chosen == HttpMode.HTTP_1 && on(RepeaterSettingsPanel.NORMALISE)) typed = HttpClient.normaliseLineEndings(typed);
             HttpMessage req = new HttpMessage(typed);

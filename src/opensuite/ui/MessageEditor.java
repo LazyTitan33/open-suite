@@ -2870,6 +2870,24 @@ public class MessageEditor extends JPanel {
         if (changeListener != null) changeListener.run();
     }
 
+    /**
+     * Re-indent the body for its content type (JSON, HTML, XML) in place, as
+     * one undo step, with Content-Length brought up to date. The Pretty view of
+     * an editable message is byte-exact, so this is how a body is laid out:
+     * what is shown afterwards is exactly what will be sent. Repeater calls it
+     * before sending, so a JSON request goes out readable.
+     */
+    public void formatBody() {
+        if (!editable || message == null || message.body().length == 0) return;
+        String text = textOf(message);
+        String formatted = PrettyPrint.message(text, message.contentType());
+        if (formatted.equals(text)) return;
+        HttpMessage m = new HttpMessage(formatted.getBytes(charsetOf(message)));
+        m.updateContentLength();
+        replaceMessageUndoably(m);
+        refreshViews();
+    }
+
     /** Save the selection, or the whole message when nothing is selected, to a file. */
     private void copyToFile() {
         JFileChooser fc = new opensuite.ui.FileChooser();
