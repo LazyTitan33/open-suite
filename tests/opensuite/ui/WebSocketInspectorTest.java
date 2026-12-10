@@ -10,7 +10,7 @@ import javax.swing.SwingUtilities;
 import java.util.List;
 
 /**
- * The Inspector beside a WebSocket message, as the reference shows it: no
+ * The Inspector beside a WebSocket message: no
  * request or response sections, only a card asking for a selection, and the
  * Selection section once there is one.
  */
@@ -19,7 +19,7 @@ public final class WebSocketInspectorTest {
     public void run() {
         Harness.suite("WebSocket Inspector");
 
-        Harness.test("a WebSocket message shows the reference's card, never HTTP sections, and Selection once chosen", () -> {
+        Harness.test("a WebSocket message shows a selection card, never HTTP sections, and Selection once chosen", () -> {
             try {
                 List<?>[] seen = new List<?>[3];
                 SwingUtilities.invokeAndWait(() -> {

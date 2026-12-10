@@ -48,7 +48,7 @@ public class LoggerTool implements ToolModule {
         table = new JTable(model);
         Ui.styleTable(table);
         // #, time, tool, method, host, path, query, params, status, length, timer, comment
-        Ui.proportionalWidths(table, 92, 222, 111, 87, 222, 223, 222, 155, 133, 88, 222, 167);   // the reference's proportions
+        Ui.proportionalWidths(table, 92, 222, 111, 87, 222, 223, 222, 155, 133, 88, 222, 167);
         Ui.centerCells(table);
         TableRowSorter<Model> sorter = new opensuite.ui.NumberSorter<>(model);
         table.setRowSorter(sorter);
@@ -60,7 +60,7 @@ public class LoggerTool implements ToolModule {
         respView.setInspectorOnly();   // the Logger keeps no notes; its side panel is the Inspector alone
         opensuite.ui.RowSelection.watch(table, model::at, this::showSelected);
 
-        // Two bars, as in the reference: the capture filter with the logging switch,
+        // Two bars: the capture filter with the logging switch,
         // then the view filter with the search box and the table menu.
         int capMb = ctx.settings().getInt(opensuite.core.ProjectOptions.AUDIT_MEMORY_MB, opensuite.core.ProjectOptions.DEFAULT_AUDIT_MEMORY_MB);
         JButton capture = Ui.filterButton();
@@ -72,7 +72,7 @@ public class LoggerTool implements ToolModule {
         JButton help = opensuite.ui.Glyphs.button(opensuite.ui.Glyphs.help(), "About the Logger", () -> JOptionPane.showMessageDialog(ctx.frame(),
                 "All requests made by any tool, in real time. The capture filter limits what is stored; the view filter limits what is shown.",
                 "Logger", JOptionPane.INFORMATION_MESSAGE));
-        // Measured from the reference: the bars are 22px tall, the first 10px under the tab strip.
+        // The bars are 22px tall, the first 10px under the tab strip.
         logging.setBorder(Ui.pad(0, 2, 0, 6));
         help.setPreferredSize(new Dimension(help.getPreferredSize().width, Ui.tall(22)));
         logging.setPreferredSize(new Dimension(logging.getPreferredSize().width, Ui.tall(22)));

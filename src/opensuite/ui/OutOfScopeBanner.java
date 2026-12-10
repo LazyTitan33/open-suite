@@ -18,7 +18,7 @@ public final class OutOfScopeBanner extends JPanel {
 
     public OutOfScopeBanner(SuiteContext ctx) {
         super(new BorderLayout());
-        // A pale band set in from the edges, as in the reference: the strip itself is clear and
+        // A pale band set in from the edges: the strip itself is clear and
         // the band is drawn inside it.
         setOpaque(false);
         setBorder(Ui.pad(5, 10, 0, 10));

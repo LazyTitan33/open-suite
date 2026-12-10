@@ -5,7 +5,7 @@ import java.util.Set;
 
 /**
  * Pretty-printing for the Pretty view of a read-only message: JSON and markup
- * bodies are re-indented for reading, the way the reference shows them. Only
+ * bodies are re-indented for reading. Only
  * the text on screen changes; the message bytes are untouched, and an editable
  * message is never reformatted, because its Pretty view is what gets sent.
  *
@@ -131,7 +131,7 @@ public final class PrettyPrint {
                     out.append(c);
                     int next = skipSpace(s, i + 1);
                     if (next < s.length() && (s.charAt(next) == '}' || s.charAt(next) == ']')) {
-                        // An empty object or array still opens and closes on its own lines, as the reference shows it.
+                        // An empty object or array still opens and closes on its own lines.
                         newline(out, depth);
                         out.append(s.charAt(next));
                         i = next;
@@ -174,7 +174,7 @@ public final class PrettyPrint {
      * Re-indent HTML or XML: each tag on its own line, two spaces a level, text
      * between tags on a line of its own. Script content is kept as written; a
      * style sheet is set out one declaration to a line. The document's first line keeps its declaration and root tag
-     * together, as the reference does.
+     * together.
      */
     public static String markup(String body) {
         if (body == null) return null;
@@ -241,7 +241,7 @@ public final class PrettyPrint {
     }
 
     /**
-     * A style sheet set out as the reference sets it out: the selector and its
+     * A style sheet set out with the selector and its
      * opening brace on one line, one declaration to a line inside, the closing
      * brace on its own. Strings, comments and bracketed values are passed
      * through whole, and the space inside a value is kept, so what is shown

@@ -11,7 +11,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 /**
- * A split pane whose divider is a single hairline, as in the reference: the
+ * A split pane whose divider is a single hairline: the
  * two panes meet at one pixel, with no band between them. A one-pixel divider
  * cannot be grabbed, so the pointer is watched instead: within a few pixels of
  * the line it becomes a resize cursor, and a drag from there moves the line.

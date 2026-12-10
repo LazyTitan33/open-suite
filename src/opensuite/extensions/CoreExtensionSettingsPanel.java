@@ -27,7 +27,7 @@ public final class CoreExtensionSettingsPanel extends OptionsPage {
                 hide, Sections.gap(0));
 
         // A caption over each path, the field and its button on the line beneath. The page puts 5px between
-        // every two parts, so the empty gap that closes a section adds the 5px the reference leaves there.
+        // every two parts, so the empty gap that closes a section adds 5px there.
         section("Java environment",
                 Ui.note("The environment that extensions written in Java run in."),
                 captioned("Folder for loading library JAR files (optional):", pathRow(s, ExtensionLoader.JAVA_LIBS, true, 709)), Sections.gap(0));

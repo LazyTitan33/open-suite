@@ -17,7 +17,7 @@ import java.util.List;
  */
 public class OptionsPanel extends OptionsPage {
 
-    // The reference's default flag list: common error, SQL and stack-trace markers.
+    // The default flag list: common error, SQL and stack-trace markers.
     private static final String[] DEFAULT_GREP = {
         "error", "exception", "illegal", "invalid", "fail", "stack", "access",
         "directory", "file", "not found", "unknown", "SQL", "ODBC", "syntax", "ORA-"
@@ -34,7 +34,7 @@ public class OptionsPanel extends OptionsPage {
     // Attack results.
     private final JCheckBox storeRequests = Ui.check("store requests", true);
     private final JCheckBox storeResponses = Ui.check("store responses", true);
-    private final JCheckBox storeFullPayloads = Ui.check("Store full payloads", false);   // off by default, as the reference
+    private final JCheckBox storeFullPayloads = Ui.check("Store full payloads", false);   // off by default
     private final JCheckBox saveToProject = Ui.check("Save attack to project file", false);
     private final JCheckBox baselineRequest = Ui.check("make unmodified baseline request", true);
     private final JCheckBox dosMode = Ui.check("use denial-of-service mode (no results)", false);
@@ -84,14 +84,14 @@ public class OptionsPanel extends OptionsPage {
     private final JCheckBox h2Default = Ui.check("Default to HTTP/2 if the server supports it", true);
 
     public OptionsPanel() {
-        // In the reference's order. Each section's second gutter mark puts it
+        // In order. Each section's second gutter mark puts it
         // back as a new attack has it.
         restore = () -> saveToProject.setSelected(false);
         JPanel save = section("Save attack",
                 Ui.note("Keep this attack with the project once it finishes. A saved attack is stored in a folder "
                         + "alongside the project file and can be reopened from Intruder > Open saved attack."),
                 saveToProject);
-        // The reference's first heading shares its line with a button and so
+        // The first heading shares its line with a button and so
         // stands 3px lower with 5px more beneath; the same room is left here
         // so every section after it lands on the same row.
         save.setBorder(Ui.pad(11, opensuite.ui.Sections.MARGIN, 20, opensuite.ui.Sections.MARGIN));
@@ -219,10 +219,10 @@ public class OptionsPanel extends OptionsPage {
                 opensuite.ui.Sections.fill(overrideRow(h2Override, "Override the project-level HTTP/2 setting")),
                 opensuite.ui.Sections.gap(10), OptionsPage.indent(h2Default, 16));
         restore = null;
-        // The reference lays this pane out a little wider than the panel shows
-        // and lets it scroll sideways, so its paragraphs break where they do there.
+        // This pane is laid out a little wider than the panel shows and
+        // scrolls sideways, so its paragraphs break at a fixed width.
         setMinWidth(MIN_WIDTH);
-        setWheelStep(25);   // the reference moves 25px a notch here
+        setWheelStep(25);   // 25px a notch
     }
 
     /** The width the pane is laid out at when the panel is narrower. */
@@ -292,7 +292,7 @@ public class OptionsPanel extends OptionsPage {
     }
 
     private void syncAutoPause() {
-        // The choices stay live either way, as the reference leaves them.
+        // The choices stay live either way.
         pauseAppears.setEnabled(true);
         pauseMissing.setEnabled(true);
     }

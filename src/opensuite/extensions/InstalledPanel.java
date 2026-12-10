@@ -55,7 +55,7 @@ public final class InstalledPanel extends JPanel {
         JButton remove = Ui.button("Remove", "Unload the selected extension");
         JButton up = Ui.button("Up");
         JButton down = Ui.button("Down");
-        // Nothing to remove or move until a row is picked, as in the reference.
+        // Nothing to remove or move until a row is picked.
         Runnable picked = () -> { boolean on = selected() != null; remove.setEnabled(on || selectedAddon() != null); up.setEnabled(on); down.setEnabled(on);
             LoadedExtension x = selected(); resume.setEnabled(x != null && x.unresponsive && x.module != null); };
         add.addActionListener(e -> {
@@ -80,7 +80,7 @@ public final class InstalledPanel extends JPanel {
 
         Ui.styleTable(table);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        // Name takes the room the reference gives its name and two unshipped columns.
+        // Name takes the room of a name and two unshipped columns.
         Ui.exactWidths(table, 64, 97, 549, 194, 64);
         if (Ui.fontGrowth() > 0) {
             // As measured at the usual 13px.
@@ -306,7 +306,7 @@ public final class InstalledPanel extends JPanel {
     private JLabel totalImpactWord;
 
     /**
-     * The strip the reference shows above the table: the combined estimated
+     * The strip above the table: the combined estimated
      * system impact of every loaded extension, as a word and a meter.
      */
     private JComponent buildImpactStrip() {

@@ -20,7 +20,7 @@ public class TargetTool implements ToolModule {
     private final java.util.Map<SiteMap.Node, DefaultMutableTreeNode> treeNodes = new java.util.IdentityHashMap<>();
     private ItemsModel itemsModel;
     private JTable itemsTable;
-    // One filter for the tree and the contents table, as the reference has it.
+    // One filter for the tree and the contents table.
     private final opensuite.proxy.HistoryFilter itemsFilter = opensuite.proxy.HistoryFilter.siteMapDefaults();
     private JButton itemsFilterButton;
     private boolean crawlPathsView;
@@ -378,7 +378,7 @@ public class TargetTool implements ToolModule {
         itemsFilter.scope = ctx.scope();
         JScrollPane contentsTable = Ui.scroll(itemsTable);
         contentsTable.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Theme.BORDER));
-        // "Contents", with a search of the rows and the table's layout menu, as the reference heads the table.
+        // "Contents", with a search of the rows and the table's layout menu, heading the table.
         JTextField contentsSearch = Ui.searchField(22);
         contentsSearch.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
             private void go() {
@@ -465,7 +465,7 @@ public class TargetTool implements ToolModule {
             }
         });
 
-        // The filter bar spans the tree and the contents, as in the reference,
+        // The filter bar spans the tree and the contents,
         // because one filter drives both; above it the view switch, and above
         // that the out-of-scope logging notice when the proxy has stopped
         // recording other sites.
@@ -969,7 +969,7 @@ public class TargetTool implements ToolModule {
 
     private JPopupMenu buildNodeMenu(SiteMap.Node node) {
         JPopupMenu menu = new JPopupMenu();
-        // The heading is the address in bold behind the host's padlock, as in the reference.
+        // The heading is the address in bold behind the host's padlock.
         String address = node.isHost ? node.service.url() + "/"
                 : node.entry != null && node.children.isEmpty() ? node.entry.url() : node.path;
         JLabel t = new JLabel(Ui.truncate(address, 60));
@@ -980,8 +980,8 @@ public class TargetTool implements ToolModule {
         t.setBorder(Ui.pad(5, 10, 5, 14));
         menu.add(t);
         menu.addSeparator();
-        // One item that reads as the opposite of the node's state, as in the
-        // reference: a node already in scope offers to leave it.
+        // One item that reads as the opposite of the node's state:
+        // a node already in scope offers to leave it.
         boolean inScope = node.service != null
                 && ctx.scope().isInScope(node.service, node.isHost ? "/" : node.path);
         if (inScope) {
@@ -1034,7 +1034,7 @@ public class TargetTool implements ToolModule {
         }
 
         if (single) {
-            // One request: the send-to tools, as the reference lists them for an item.
+            // One request: the send-to tools for an item.
             for (String tool : ctx.sinkNames()) {
                 if (opensuite.ui.Engagement.isEngagement(tool) || "scanner".equals(tool)) continue;
                 final String to = tool; final LogEntry e = le;

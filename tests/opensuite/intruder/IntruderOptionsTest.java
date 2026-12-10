@@ -5,7 +5,7 @@ import opensuite.testkit.Harness;
 
 /**
  * Tests the Intruder options panel's engine-option mapping and defaults, which
- * carry the reference's request-header, error-handling, result and auto-pause
+ * carry the request-header, error-handling, result and auto-pause
  * settings into the attack engine.
  */
 public final class IntruderOptionsTest {
@@ -13,7 +13,7 @@ public final class IntruderOptionsTest {
     public void run() {
         Harness.suite("intruder options");
 
-        Harness.test("engine options carry the reference defaults", () -> {
+        Harness.test("engine options carry the defaults", () -> {
             OptionsPanel p = new OptionsPanel();
             AttackEngine.Options o = p.engineOptions();
             Expect.isTrue(o.updateContentLength, "update Content-Length on by default");
@@ -21,14 +21,14 @@ public final class IntruderOptionsTest {
             Expect.equal(o.retries, 3, "three retries by default");
             Expect.equal(o.retryPauseMs, 2000, "2000 ms pause before retry");
             Expect.isTrue(o.storeRequests && o.storeResponses, "store requests and responses");
-            Expect.isTrue(o.baselineRequest, "a baseline request by default, as the reference ticks it");
+            Expect.isTrue(o.baselineRequest, "a baseline request by default");
             Expect.isFalse(o.dosMode, "denial-of-service mode off");
             Expect.isFalse(o.autoPause, "auto-pause off");
         });
 
         Harness.test("long payloads are shortened in the results and the attack is not saved unless asked", () -> {
             AttackEngine.Options o = new OptionsPanel().engineOptions();
-            Expect.isFalse(o.storeFullPayloads, "full payloads off by default, as the reference leaves it");
+            Expect.isFalse(o.storeFullPayloads, "full payloads off by default");
             Expect.isFalse(o.saveToProject, "not saved to the project by default");
         });
 
@@ -42,7 +42,7 @@ public final class IntruderOptionsTest {
             Expect.isNull(AttackEngine.storedPayload(null, false), "no payload");
         });
 
-        Harness.test("the default grep-match list matches the reference markers", () -> {
+        Harness.test("the default grep-match list holds the common error markers", () -> {
             OptionsPanel p = new OptionsPanel();
             java.util.List<String> grep = p.grepExpressions();
             Expect.isTrue(grep.contains("error") && grep.contains("exception"), "error and exception");
@@ -51,7 +51,7 @@ public final class IntruderOptionsTest {
             Expect.isTrue(grep.size() >= 15, "a full default list");
         });
 
-        Harness.test("redirections, connection reuse and auto-pause start as the reference has them", () -> {
+        Harness.test("redirections, connection reuse and auto-pause start at their defaults", () -> {
             OptionsPanel p = new OptionsPanel();
             AttackEngine.Options o = p.engineOptions();
             Expect.equal(o.redirects, "never", "redirections are not followed");

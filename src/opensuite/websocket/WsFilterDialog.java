@@ -6,7 +6,7 @@ import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import java.awt.*;
 
-/** The "WebSockets history filter" window, laid out as the reference's: four boxes in a row, the buttons beneath. */
+/** The "WebSockets history filter" window: four boxes in a row, the buttons beneath. */
 final class WsFilterDialog extends JDialog {
     private final WsHistoryFilter f, opened;
     private final Runnable onApply;
@@ -113,7 +113,7 @@ final class WsFilterDialog extends JDialog {
         return p;
     }
 
-    /** The annotation and listener boxes hold their controls half way down, as the reference does. */
+    /** The annotation and listener boxes hold their controls half way down. */
     private static JComponent centred(JComponent body) {
         JPanel p = new JPanel(new GridBagLayout());
         p.add(body, new GridBagConstraints());

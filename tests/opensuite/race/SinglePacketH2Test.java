@@ -79,8 +79,8 @@ public final class SinglePacketH2Test {
             for (Outcome o : round.outcomes()) Expect.equal(o.error(), "cancelled", "each tab says it was cancelled");
         });
 
-        Harness.test("the settle is the reference's 100 ms", () -> {
-            Expect.equal(SinglePacketH2.SETTLE_MILLIS, 100, "as the reference waits");
+        Harness.test("the settle is 100 ms", () -> {
+            Expect.equal(SinglePacketH2.SETTLE_MILLIS, 100, "100 ms");
         });
     }
 }

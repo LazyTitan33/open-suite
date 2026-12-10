@@ -296,7 +296,7 @@ public final class RenderBrowserTest {
             Expect.isTrue(RenderBrowser.unpacked(plain) == plain, "one that was never packed is handed over as it is, without a copy");
         });
         Harness.test("how much is taken at once follows the memory there is", () -> {
-            Expect.equal(RenderBrowser.maxFetched(8L << 30), 75 << 20, "a page is handed a response as large as the reference hands it");
+            Expect.equal(RenderBrowser.maxFetched(8L << 30), 75 << 20, "a page is handed a response of up to 75 MiB");
             Expect.equal(RenderBrowser.maxFetched(512L << 20), 32 << 20, "a sixteenth of the memory where that is less");
             Expect.equal(RenderBrowser.maxFetched(16L << 20), 4 << 20, "and a stylesheet's worth at the least");
             Expect.equal(RenderBrowser.maxMessage(8L << 30), 128 << 20, "a message from the browser has its limit");
@@ -737,7 +737,7 @@ public final class RenderBrowserTest {
                 server.seen.clear();
                 for (int i = 0; i < 14; i++) server.page("/hop" + i, "302", "/hop" + (i + 1));
                 Expect.isNull(RenderBrowser.fetched(server.at("/hop0"), null, null, 0), "an address that only ever sends on comes to nothing");
-                Expect.equal(server.seen.size(), 10, "after ten requests, as the reference makes: " + server.seen);
+                Expect.equal(server.seen.size(), 10, "after ten requests: " + server.seen);
                 server.page("/toport", "302", server.at("/arrived.txt"));
                 server.page("/arrived.txt", "text/plain", "arrived");
                 server.seen.clear();

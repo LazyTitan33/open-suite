@@ -41,7 +41,7 @@ public class UpstreamProxyPanel extends JPanel {
         up.addActionListener(e -> move(table, -1));
         down.addActionListener(e -> move(table, 1));
 
-        // Five buttons 32px apart beside a table as tall as they are, as the reference sets them.
+        // Five buttons 32px apart beside a table as tall as they are.
         JButton[] buttons = { add, edit, del, up, down };
         JPanel column = new JPanel(new GridLayout(buttons.length, 1, 0, 10));
         column.setOpaque(false);

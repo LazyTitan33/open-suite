@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/** A grouped tab's Send arrow and the group sends it chooses, as the reference has them. */
+/** A grouped tab's Send arrow and the group sends it chooses. */
 public final class GroupSendTest {
 
     private interface OnEdt { void run() throws Exception; }
@@ -157,7 +157,7 @@ public final class GroupSendTest {
             Expect.isTrue(seen[2], "still shown on the tab left in the group");
         });
 
-        Harness.test("the arrow's menu lists the reference's rows, Send (current tab) ticked until another is chosen", () -> {
+        Harness.test("the arrow's menu lists its rows, Send (current tab) ticked until another is chosen", () -> {
             Object[] set = setup(2);
             RepeaterTool.RepeaterTab[] tabs = (RepeaterTool.RepeaterTab[]) set[2];
             RepeaterTool.TabGroup g = (RepeaterTool.TabGroup) set[3];
@@ -172,11 +172,11 @@ public final class GroupSendTest {
             });
             Expect.equal(rows[0], List.of("Group send options", "---", "Send (current tab)",
                     "Send group in sequence (single connection)", "Send group in sequence (separate connections)",
-                    "Send group in parallel (last-byte sync)"), "rows as in the reference, the parallel one named for HTTP/1");
+                    "Send group in parallel (last-byte sync)"), "the rows, the parallel one named for HTTP/1");
             Expect.isTrue(ticked[0], "Send (current tab) is ticked at first");
             Expect.equal(g.mode, RepeaterTool.SendMode.PARALLEL, "choosing a row sets the group's send");
             Expect.isTrue(ticked[1], "and that row is ticked next time");
-            Expect.equal(RepeaterTool.parallelTitle(opensuite.core.HttpMode.HTTP_2), "Send group in parallel (single-packet attack)", "named for HTTP/2 as the reference names it");
+            Expect.equal(RepeaterTool.parallelTitle(opensuite.core.HttpMode.HTTP_2), "Send group in parallel (single-packet attack)", "named for HTTP/2");
             Expect.equal(RepeaterTool.parallelTitle(opensuite.core.HttpMode.HTTP_2_IGNORE_ALPN), "Send group in parallel (single-packet attack)", "the ALPN override still speaks HTTP/2");
             Expect.equal(RepeaterTool.parallelTitle(opensuite.core.HttpMode.AUTO), "Send group in parallel (start together)", "auto cannot promise one packet before it knows the protocol");
         });
@@ -235,7 +235,7 @@ public final class GroupSendTest {
             }
         });
 
-        Harness.test("the menus have none of the rows the reference does not", () -> {
+        Harness.test("the menus have no duplicate or send-all rows", () -> {
             Object[] set = setup(2);
             RepeaterTool tool = (RepeaterTool) set[0];
             RepeaterTool.RepeaterTab[] tabs = (RepeaterTool.RepeaterTab[]) set[2];

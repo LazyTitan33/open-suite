@@ -66,7 +66,7 @@ public final class Advisory {
         StringBuilder b = new StringBuilder(1024);
         b.append("<html><body style='font-family:sans-serif;font-size:11px;padding:6px;color:")
          .append(hex(Theme.TEXT)).append("'>");
-        // The reference's advisory: the title, then plain rows for severity, confidence
+        // The advisory: the title, then plain rows for severity, confidence
         // and the address, a rule, and the sections under their headings.
         if (withTitle) b.append("<div style='font-size:13px;font-weight:bold;margin:2px 0 12px 0'>").append(esc(i.title())).append("</div>");
 

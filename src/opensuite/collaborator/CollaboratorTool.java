@@ -79,7 +79,7 @@ public class CollaboratorTool implements ToolModule {
 
     private JComponent buildMain() {
         model = new InteractionTableModel();
-        // An interaction stays in bold until it has been looked at, as in the reference.
+        // An interaction stays in bold until it has been looked at.
         table = new JTable(model) {
             @Override public Component prepareRenderer(javax.swing.table.TableCellRenderer r, int row, int col) {
                 Component c = super.prepareRenderer(r, row, col);
@@ -229,7 +229,7 @@ public class CollaboratorTool implements ToolModule {
         payloadRow.add(Ui.label("Payload:"), BorderLayout.WEST);
         payloadRow.add(payloadField, BorderLayout.CENTER);
 
-        // Filter row, as in the reference: protocol toggles and a search box.
+        // Filter row: protocol toggles and a search box.
         JToggleButton fHttp = filterToggle("HTTP"), fDns = filterToggle("DNS"), fSmtp = filterToggle("SMTP");
         JTextField search = Ui.searchField(18);
         search.setToolTipText("Show only interactions containing this text");

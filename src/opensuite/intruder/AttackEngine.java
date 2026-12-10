@@ -55,7 +55,7 @@ public class AttackEngine {
         return payload.substring(0, PAYLOAD_KEPT) + "\u2026";
     }
 
-    /** The reference's error-handling, header and result-capture options for an attack. */
+    /** The error-handling, header and result-capture options for an attack. */
     public static class Options {
         public boolean updateContentLength = true;
         public boolean setConnectionHeader = true;

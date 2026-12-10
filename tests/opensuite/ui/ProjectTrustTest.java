@@ -34,7 +34,7 @@ public final class ProjectTrustTest {
             try {
                 Map<String, String> foreign = new LinkedHashMap<>();
                 foreign.put(StateIO.INSTALL_ID, "someone-else");
-                Expect.isTrue(StateIO.trusted(ctx, foreign), "trusting is the default, as in the reference");
+                Expect.isTrue(StateIO.trusted(ctx, foreign), "trusting is the default");
                 s.setBool(StateIO.ALWAYS_TRUST, false);
                 Expect.isTrue(!StateIO.trusted(ctx, foreign), "another installation's file");
                 Expect.isTrue(!StateIO.trusted(ctx, new LinkedHashMap<>()), "a file with no mark at all");

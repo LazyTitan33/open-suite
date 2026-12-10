@@ -221,7 +221,7 @@ public final class WebSocketTabTest {
                 Expect.equal(frames.get(0).opcode, 0x1, "it is a text frame");
                 Expect.equal(new String(frames.get(0).payload, StandardCharsets.UTF_8), "hello", "its payload");
 
-                // Choosing the row and "Edit and resend" put the frame in the message editor, as in the reference.
+                // Choosing the row and "Edit and resend" put the frame in the message editor.
                 JTable table = historyTable(tab[0]);
                 Expect.notNull(table, "the history table is in the tab");
                 onEdt(() -> table.setRowSelectionInterval(0, 0));

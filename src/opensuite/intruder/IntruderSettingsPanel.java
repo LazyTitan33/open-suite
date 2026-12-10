@@ -85,7 +85,7 @@ public class IntruderSettingsPanel extends SettingsPage {
                 lists[0], lists[1], OptionsPage.indent(dir, 22));
     }
 
-    /** A radio whose text stands a little further from its mark, as the reference sets these lists. */
+    /** A radio whose text stands a little further from its mark, as these lists are set. */
     private static JRadioButton wide(JRadioButton r) {
         r.setIconTextGap(r.getIconTextGap() + 6);
         return r;

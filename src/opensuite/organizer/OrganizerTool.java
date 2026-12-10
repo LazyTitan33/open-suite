@@ -164,14 +164,13 @@ public class OrganizerTool implements ToolModule {
         Ui.balance(split, 0.4);
 
         // The chosen collection's contents, under its own heading and a
-        // "Contents" sub-tab, as the reference arranges it.
+        // "Contents" sub-tab.
         JPanel contents = new JPanel(new BorderLayout());
         contents.add(buildFilterBar(), BorderLayout.NORTH);
         contents.add(split, BorderLayout.CENTER);
 
         // An empty collection shows only a full-pane hint, with no filter bar or
-        // message editors, exactly as the reference does; they return with the
-        // first saved item.
+        // message editors; they return with the first saved item.
         contentsArea = new JPanel(contentsCards);
         contentsArea.add(contents, "full");
         contentsArea.add(emptyState(), "collection-empty");
@@ -397,7 +396,7 @@ public class OrganizerTool implements ToolModule {
     /** A centred hint shown while the chosen collection has nothing in it. */
     private JComponent emptyState() {
         // The illustration stands in a 96px box, and the whole hint sits a
-        // little right of centre, as the reference places it.
+        // little right of centre.
         javax.swing.Icon art = opensuite.ui.EmptyState.art();
         javax.swing.Icon boxed = new javax.swing.Icon() {
             @Override public int getIconWidth() { return art.getIconWidth(); }

@@ -435,7 +435,7 @@ public class SequencerTool implements ToolModule {
 
     private void refreshManual() {
         manualModel.fireTableDataChanged();
-        // The lengths are blank until there is a token to measure, as the reference.
+        // The lengths are blank until there is a token to measure.
         manualLoaded.setText(String.valueOf(manualTokens.size()));
         manualShortest.setText(manualTokens.isEmpty() ? "" : String.valueOf(shortest(manualTokens)));
         manualLongest.setText(manualTokens.isEmpty() ? "" : String.valueOf(longest(manualTokens)));
@@ -477,7 +477,7 @@ public class SequencerTool implements ToolModule {
         });
         requestTable.setToolTipText("Find a request in the application that returns the token whose randomness you want to test, and send it here");
         JScrollPane reqScroll = Ui.scroll(requestTable);
-        // The reference holds this list to a fixed, narrow width with the start
+        // This list is held to a fixed, narrow width with the start
         // arrow beside it, rather than stretching it across the whole tab.
         JButton remove = Ui.button("Remove", "Remove the selected request");
         JButton clearReq = Ui.button("Clear", "Remove every request");

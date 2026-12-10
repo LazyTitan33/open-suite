@@ -8,7 +8,7 @@ import javax.swing.table.AbstractTableModel;
 import java.awt.*;
 
 /**
- * Add, edit, start and stop proxy listeners, laid out as the reference does:
+ * Add, edit, start and stop proxy listeners, laid out as
  * an Add / Edit / Remove column at the left of the table, the listeners
  * themselves across it, and the CA certificate actions beneath.
  */
@@ -26,7 +26,7 @@ public class ListenersPanel extends JPanel {
 
         Ui.styleTable(table);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        // running, interface, invisible, redirect, certificate, TLS, HTTP/2: the reference's widths
+        // running, interface, invisible, redirect, certificate, TLS, HTTP/2: fixed widths
         Ui.exactWidths(table, 60, 96, 60, 120, 119, 179, 84);
         table.getColumnModel().getColumn(2).setCellRenderer(new Ui.TickRenderer());
 

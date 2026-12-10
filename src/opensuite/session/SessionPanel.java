@@ -288,7 +288,7 @@ public class SessionPanel extends SettingsPage {
         JTable table = new JTable(macroModel);
         Ui.styleTable(table);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        // The reference lists macros by description alone, in a box without a header.
+        // Macros are listed by description alone, in a box without a header.
         table.removeColumn(table.getColumnModel().getColumn(2));
         table.removeColumn(table.getColumnModel().getColumn(1));
         table.setTableHeader(null);

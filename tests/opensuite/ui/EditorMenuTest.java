@@ -11,7 +11,7 @@ import javax.swing.JPopupMenu;
 import java.util.ArrayList;
 import java.util.List;
 
-/** The message editor's right-click menu: its items in the reference's order, and the request a pasted URL makes. */
+/** The message editor's right-click menu: its items in order, and the request a pasted URL makes. */
 public final class EditorMenuTest {
 
     private static List<String> labels(JPopupMenu menu) {
@@ -50,7 +50,7 @@ public final class EditorMenuTest {
             Expect.isTrue(!icons[1], "Request in browser carries none");
         });
 
-        Harness.test("an editable request has the reference's editing and saving items, in its order", () -> {
+        Harness.test("an editable request has the editing and saving items, in order", () -> {
             List<String>[] got = new List[1];
             try {
                 javax.swing.SwingUtilities.invokeAndWait(() -> {

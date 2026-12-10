@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * Holds messages for the user and blocks each connection thread until its
- * message is forwarded or dropped. As in the reference, every held message,
+ * message is forwarded or dropped. Every held message,
  * HTTP and WebSocket alike, is listed at once, and the user may act on any of
  * them in any order.
  */

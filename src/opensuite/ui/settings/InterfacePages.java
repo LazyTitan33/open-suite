@@ -347,7 +347,7 @@ public final class InterfacePages {
         zebra[1].addItemListener(restripe);
         JPanel previews = new JPanel(null);
         previews.setOpaque(false);
-        // The two tiles are drawings, an eighth larger at the usual 13px as the reference's are.
+        // The two tiles are drawings, an eighth larger at the usual 13px.
         double k = 1 + Ui.fontGrowth() / 16.0;
         int tw = (int) Math.round(162 * k), th = (int) Math.round(89 * k), second = 2 + tw + 67;   // the gap between them stays
         previews.setPreferredSize(new Dimension((int) Math.round(432 * k), th + 35 + Ui.fontGrowth()));

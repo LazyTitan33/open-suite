@@ -31,8 +31,8 @@ public class PositionsPanel extends JPanel {
             + "p3=" + MARK + "p3val" + MARK + "&p4=" + MARK + "p4val" + MARK;
 
     /**
-     * The request editor. Payload positions are drawn the way the reference
-     * draws them: dark red text on a grey block, or on the selection colour when
+     * The request editor. Payload positions are drawn as
+     * dark red text on a grey block, or on the selection colour when
      * the position is selected. A plain text area cannot colour ranges of text,
      * so the positions are painted over after the text itself.
      */
@@ -53,7 +53,7 @@ public class PositionsPanel extends JPanel {
 
     private Runnable onChange;
 
-    /** Place the target row (host, port, TLS) under the attack type, as in the reference. */
+    /** Place the target row (host, port, TLS) under the attack type. */
     public void setTargetRow(JComponent target) {
         targetSlot.removeAll();
         targetSlot.add(target, BorderLayout.CENTER);
@@ -75,7 +75,7 @@ public class PositionsPanel extends JPanel {
             public void changedUpdate(DocumentEvent e) { counts(); }
         });
 
-        // Header, as in the reference: three ruled rows. A help mark, the attack
+        // Header: three ruled rows. A help mark, the attack
         // type stretched across the row and the orange Start attack at its right
         // end; the target row; then the Positions row with its marker buttons
         // directly above the request editor.
@@ -124,7 +124,7 @@ public class PositionsPanel extends JPanel {
         targetSlot.setPreferredSize(new Dimension(10, Ui.tall(52)));
         JPanel header = Ui.vbox(attackRow, rule(), targetSlot, rule(), posRow, rule());
 
-        // The editor footer, as in the reference: help, settings, the match
+        // The editor footer: help, settings, the match
         // steppers and search, then the three counts parted by rules.
         JPanel south = opensuite.ui.MessageEditor.searchBar(editorSearch,
                 () -> JOptionPane.showMessageDialog(this,
@@ -303,7 +303,7 @@ public class PositionsPanel extends JPanel {
         highlightLabel.setText(shown + (shown == 1 ? " highlight" : " highlights"));
     }
 
-    /** Padding above and below each header row, so the rules sit where the reference's do. */
+    /** Padding above and below each header row, so the rules sit in place. */
     private static final int ROW_PAD = 15;
 
     /** One white 52px band of the header. */
@@ -342,7 +342,7 @@ public class PositionsPanel extends JPanel {
         return r;
     }
 
-    /** The reference's payload position colours: dark red text on a grey block. */
+    /** The payload position colours: dark red text on a grey block. */
     private static Color markerFill() {
         return opensuite.ui.Theme.dark ? new Color(0x4A, 0x4A, 0x4A) : new Color(0xDE, 0xDE, 0xDE);
     }

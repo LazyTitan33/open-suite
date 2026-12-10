@@ -156,7 +156,7 @@ public final class Glyphs {
     /**
      * The pencil of a tab's header line (Select WebSocket, target details): a
      * thin outline with a pointed tip at the bottom left, a band below a
-     * rounded end at the top right, drawn 21px square as the reference has it.
+     * rounded end at the top right, drawn 21px square.
      */
     public static Icon headerPencil(Color c) {
         int size = 21;
@@ -183,7 +183,7 @@ public final class Glyphs {
         return new ImageIcon(img);
     }
 
-    /** The help ring of a tab's header line: 22px across with a thin ring, as the reference has it. */
+    /** The help ring of a tab's header line: 22px across with a thin ring. */
     public static Icon headerHelp(Color c) {
         int size = 22;
         BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
@@ -695,7 +695,7 @@ public final class Glyphs {
 
     /**
      * A mark as it is drawn at the font in use: an eighth larger at the usual
-     * 13px than at the reference's smallest size, as its own marks are.
+     * 13px than at the smallest size (11px).
      */
     public static Icon scaled(Icon icon) {
         if (icon == null || Ui.fontGrowth() == 0) return icon;

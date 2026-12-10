@@ -48,7 +48,7 @@ public class PillTabbedPaneUI extends FlatTabbedPaneUI {
         g2.fill(pill);
         if (sel) {
             g2.clip(pill);
-            // A brighter shade than the main tabs' line, as the reference draws it.
+            // A brighter shade than the main tabs' line.
             g2.setColor(Theme.dark ? Theme.ACCENT : Theme.ACCENT_BRIGHT);
             g2.fillRect(x, y + h - 3, w - GAP, 3);
         }
@@ -62,7 +62,7 @@ public class PillTabbedPaneUI extends FlatTabbedPaneUI {
     }
 
     /**
-     * One tab of an expanded group, as the reference draws it: the group's block and its tabs are one
+     * One tab of an expanded group: the group's block and its tabs are one
      * bar in the group's colour inside a hairline of a deeper shade, rounded only at the bar's ends, with
      * a line of that shade between the parts. The chosen tab has the accent along its foot.
      */
@@ -83,7 +83,7 @@ public class PillTabbedPaneUI extends FlatTabbedPaneUI {
         g2.draw(new RoundRectangle2D.Float(bar.x + 0.5f, bar.y + 0.5f, bar.width - 1, bar.height - 1, 8, 8));
         g2.fillRect(x0, y, 1, h);   // the line between this part and the one before
         if (sel) {
-            // Over the hairline at the foot, as the reference draws the chosen tab.
+            // The chosen tab, over the hairline at the foot.
             g2.setColor(Theme.dark ? Theme.ACCENT : Theme.ACCENT_BRIGHT);
             java.awt.geom.Area foot = new java.awt.geom.Area(bar);
             foot.intersect(new java.awt.geom.Area(new Rectangle(x0 + 1, y + h - 2, x1 - x0, 2)));

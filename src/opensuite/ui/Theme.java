@@ -55,8 +55,7 @@ public final class Theme {
     public static Color ACCENT_LIGHT = new Color(0xCA, 0xDA, 0xF0);
     /**
      * The colour of switched-on controls: check marks, radio dots, toggles,
-     * filter chips, selection bars. Sampled from the reference frames, where it
-     * is by far the most common saturated blue.
+     * filter chips, selection bars. A saturated blue.
      */
     public static Color CONTROL      = new Color(0x26, 0x63, 0x9C);
     /** The tint behind a selected card or list row, sampled from the same frames. */
@@ -64,9 +63,9 @@ public final class Theme {
     /** The fill of an unselected segment in a segmented control. */
     public static Color SEGMENT_OFF  = new Color(0xDF, 0xDF, 0xDF);
     /**
-     * Tab titles. The reference keeps an unselected tab near-black rather than
+     * Tab titles. An unselected tab stays near-black rather than
      * greying it out: the selected tab is marked by its underline, not by the
-     * others fading. Both values are sampled from the reference frames.
+     * others fading.
      */
     public static Color TAB_TEXT     = new Color(0x2B, 0x2B, 0x2B);
     public static Color TAB_TEXT_ON  = new Color(0x00, 0x00, 0x00);
@@ -113,7 +112,7 @@ public final class Theme {
     public static Color DIFF_ADDED    = new Color(0xCB, 0xE8, 0xCB);
     public static Color DIFF_MODIFIED = new Color(0xC7, 0xDC, 0xF5);
 
-    /** Fill of text inputs and combo boxes: a shade off the page, as in the reference. */
+    /** Fill of text inputs and combo boxes: a shade off the page. */
     public static Color FIELD        = new Color(0xFB, 0xFB, 0xFB);
     /** Outline of text inputs and combo boxes. */
     public static Color FIELD_BORDER = new Color(0xC9, 0xC9, 0xC9);
@@ -140,7 +139,7 @@ public final class Theme {
     public static void configure(boolean darkMode) {
         dark = darkMode;
         if (darkMode) {
-            // The reference's dark theme, each colour as measured from it: a
+            // The dark theme: a
             // blue-grey page, darker tables and editors, lighter headers and
             // buttons, a steel-blue selection, and the same orange accent.
             BG                 = new Color(0x32, 0x33, 0x34);
@@ -295,7 +294,7 @@ public final class Theme {
         return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
     }
 
-    /** The reference's default interface font size. */
+    /** The default interface font size. */
     public static final int DEFAULT_FONT_SIZE = 11;
 
     /**
@@ -322,8 +321,8 @@ public final class Theme {
 
     /**
      * The desktop's own interface font size in pixels, or 0 when the desktop
-     * does not say. The reference follows it (a 10 point font at 96 dpi is 13
-     * pixels), so on a real desktop both draw at the same size; only a bare
+     * does not say. The suite follows it (a 10 point font at 96 dpi is 13
+     * pixels), so on a real desktop it draws at the desktop's size; only a bare
      * display with no desktop settings falls back to the smaller default.
      */
     static int desktopFontSize() {
@@ -362,9 +361,9 @@ public final class Theme {
     private static Object lcdContrast;
 
     /**
-     * Read the desktop's text smoothing, as the reference does. Forcing plain
-     * greyscale instead made every label look lighter and thinner than the
-     * reference on a desktop that uses subpixel rendering.
+     * Read the desktop's text smoothing. Forcing plain
+     * greyscale instead made every label look lighter and thinner
+     * on a desktop that uses subpixel rendering.
      * {@code -Dopensuite.textSmoothing=grey|lcd} overrides it.
      */
     static void readTextSmoothing() {
@@ -496,7 +495,7 @@ public final class Theme {
             d.put(k + ".selectionBackground", sel);
             d.put(k + ".selectionForeground", text);
             // A read-only viewer keeps the page colour: the request and
-            // response editors are not editable, and the reference draws them
+            // response editors are not editable, and they are drawn
             // on white like any other page. Only a genuinely disabled field is
             // greyed, which is what disabledBackground covers.
             d.put(k + ".inactiveBackground", content);
@@ -557,7 +556,7 @@ public final class Theme {
         d.put("Table.selectionBackground", sel);
         d.put("Table.selectionForeground", text);
         // Zebra striping (Settings > Display > Table appearance), on by default as
-        // in the reference: every standard cell renderer honours this colour.
+        // every standard cell renderer honours this colour.
         boolean zebra = true;
         try { zebra = !"off".equals(java.util.prefs.Preferences.userRoot().node("opensuite.v1").get("ui.zebra", "on")); }
         catch (Exception ignored) {}
@@ -614,7 +613,7 @@ public final class Theme {
             d.put(k + ".acceleratorSelectionForeground", text);
             d.put(k + ".acceleratorDelimiter", "+");
             d.put(k + ".acceleratorFont", font);
-            // Swing rounds a row's height up to an odd number unless told not to; the reference's rows are 22px.
+            // Swing rounds a row's height up to an odd number unless told not to; the rows are 22px.
             d.put(k + ".evenHeight", Boolean.TRUE);
         }
         d.put("Menu.arrowIcon", new MenuChevron());
@@ -704,7 +703,7 @@ public final class Theme {
      * popup (a row that opens a submenu) it takes the same gutter and height as
      * an ordinary item, so every row of a menu starts on one edge.
      */
-    /** The rule between groups of menu rows: one pixel, with no space of its own, as the reference draws it. */
+    /** The rule between groups of menu rows: one pixel, with no space of its own. */
     public static final class MenuRule extends javax.swing.plaf.basic.BasicPopupMenuSeparatorUI {
         public static javax.swing.plaf.ComponentUI createUI(JComponent c) { return new MenuRule(); }
         @Override public Dimension getPreferredSize(JComponent c) { return new Dimension(0, 1); }
@@ -757,7 +756,7 @@ public final class Theme {
     private static final class MenuBorder extends javax.swing.border.AbstractBorder implements javax.swing.plaf.UIResource {
         @Override public Insets getBorderInsets(Component c, Insets in) {
             boolean top = !(c instanceof JMenu m) || m.isTopLevelMenu();
-            // In the title bar a menu's name is lit over the bar's whole height, as the reference's is.
+            // In the title bar a menu's name is lit over the bar's whole height.
             boolean inTitle = top && SwingUtilities.getAncestorOfClass(TitleBar.class, c) != null;
             if (inTitle) in.set(9, 8, 9, 8); else if (top) in.set(4, 8, 4, 8); else in.set(3, 24, 3, 0);
             return in;

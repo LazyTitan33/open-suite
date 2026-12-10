@@ -13,7 +13,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public final class LastByteRelease implements ReleaseStrategy {
 
-    /** How many bytes are held back. One, as in the reference tools. */
+    /** How many bytes are held back: one. */
     private static final int HELD = 1;
 
     @Override public String id() { return "last-byte"; }

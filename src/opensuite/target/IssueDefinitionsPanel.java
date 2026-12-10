@@ -18,7 +18,7 @@ import java.util.function.Supplier;
  * The Target > Issues tab: a catalogue of every issue the scan engine can
  * detect, an "Issue definitions" reference. Populated from the engine's
  * active and passive scan rules, loaded lazily the first time it is shown.
- * Laid out as the reference lays its own out: the list on the left under a
+ * The list on the left under a
  * heading, the chosen definition on the right, Open in browser above it.
  */
 public class IssueDefinitionsPanel extends JPanel {
@@ -93,7 +93,7 @@ public class IssueDefinitionsPanel extends JPanel {
         split.setUI(new javax.swing.plaf.basic.BasicSplitPaneUI() {
             @Override public javax.swing.plaf.basic.BasicSplitPaneDivider createDefaultDivider() {
                 return new javax.swing.plaf.basic.BasicSplitPaneDivider(this) {
-                    // Three hairlines down its length, as the reference marks this divider.
+                    // Three hairlines down its length mark this divider.
                     @Override public void paint(Graphics g) {
                         g.setColor(Theme.BG);
                         g.fillRect(0, 0, getWidth(), getHeight());
@@ -191,9 +191,9 @@ public class IssueDefinitionsPanel extends JPanel {
 
     private static final int TITLE_GAP = 5, FIRST_GAP = 15, HEAD_GAP = 18, TEXT_GAP = 6;
 
-    /** The definition as the right-hand pane shows it, in the reference's order of headings. */
+    /** The definition as the right-hand pane shows it, with its headings in order. */
     static String describe(Def d, String severity) {
-        // Spacing measured from the reference: heading, then its text 27px on, the next heading 40px after that.
+        // Spacing: heading, then its text 27px on, the next heading 40px after that.
         String h = "<p style='margin:" + HEAD_GAP + "px 0 0 0'><b>", t = "<p style='margin:" + TEXT_GAP + "px 0 0 0'>", l = "<ul style='margin:" + TEXT_GAP + "px 0 0 18px;padding:0'>";
         StringBuilder b = new StringBuilder("<html><body style='font-family:sans-serif;font-size:10px;margin:0'>");
         b.append("<p style='font-size:11px;margin:" + TITLE_GAP + "px 0 0 0'><b>").append(esc(d.name)).append("</b></p>");

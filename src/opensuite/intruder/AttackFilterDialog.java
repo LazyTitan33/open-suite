@@ -40,7 +40,7 @@ final class AttackFilterDialog extends JDialog {
         // Ui.check gives a label a leading capital, which these four must not have.
         s2.setText("2xx  [success]"); s3.setText("3xx  [redirection]"); s4.setText("4xx  [request error]"); s5.setText("5xx  [server error]");
 
-        // Every figure below is the reference's own, measured from the top left of the dialog's contents.
+        // Every figure below is measured from the top left of the dialog's contents.
         JPanel root = new JPanel(null);
         root.setBackground(Theme.BG);
         final int top = capture ? 49 : 21;          // the line at the top of the groups

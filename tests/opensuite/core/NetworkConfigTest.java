@@ -129,7 +129,7 @@ public final class NetworkConfigTest {
             Settings s = new Settings();
             try {
                 NetworkConfig.bind(s);
-                Expect.isTrue(!NetworkConfig.verifies() && !NetworkConfig.special("a.test"), "off by default, as the reference");
+                Expect.isTrue(!NetworkConfig.verifies() && !NetworkConfig.special("a.test"), "off by default");
                 javax.net.ssl.SSLContext open = unchecked(() -> NetworkConfig.context("a.test"));
                 s.setBool(NetworkConfig.TLS_VERIFY, true);
                 javax.net.ssl.SSLContext checking = unchecked(() -> NetworkConfig.context("a.test"));

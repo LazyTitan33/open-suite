@@ -48,7 +48,7 @@ public final class ResourcePoolPanel extends JPanel {
 
         Ui.styleTable(table);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        // The columns keep their own widths and the table scrolls sideways, as the reference's does.
+        // The columns keep their own widths and the table scrolls sideways.
         table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         int[] widths = { 58, 136, 116, 84, 92, 104, 96 };
         for (int k = 0; k < widths.length; k++) {
@@ -119,8 +119,8 @@ public final class ResourcePoolPanel extends JPanel {
         add(page, BorderLayout.CENTER);
 
         Runnable sync = () -> {
-            // The new pool's controls stay live whichever choice is made, as the
-            // reference leaves them; each still follows the tick box above it.
+            // The new pool's controls stay live whichever choice is made;
+            // each still follows the tick box above it.
             {
                 concurrent.setEnabled(limitConcurrent.isSelected());
                 boolean d = delayOn.isSelected();

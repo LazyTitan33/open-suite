@@ -66,7 +66,7 @@ public class ProxyTool implements ToolModule {
 
     /**
      * When an item is added to the scope while out-of-scope traffic is still
-     * being recorded, offer to stop recording it, as the reference does. The
+     * being recorded, offer to stop recording it. The
      * answer can be remembered ("always take the same action in future"), and
      * is then applied without asking; the choice lives under Settings >
      * Project. A scope arriving from an opened project never asks.
@@ -194,7 +194,7 @@ public class ProxyTool implements ToolModule {
     // ---------------- intercept tab ----------------
 
     /**
-     * The Intercept tab, laid out like the reference: a toolbar with the
+     * The Intercept tab: a toolbar with the
      * intercept toggle, Forward, Drop and Action on the left and Open browser on
      * the right; below it either a centred idle card (intercept state, what it
      * does, the listener status and an Open browser button) or, while a message
@@ -307,9 +307,9 @@ public class ProxyTool implements ToolModule {
         /** A button and its dropdown chevron drawn as one control. */
         /**
          * The Forward / Drop pair: one rounded shape carrying a label and a
-         * chevron, sized and coloured from the reference frames.
+         * chevron.
          *
-         * <p>The reference draws two styles: Forward as a flat grey slab, and
+         * <p>There are two styles: Forward as a flat grey slab, and
          * Drop as white with a hairline and a divider before its chevron. The
          * style is fixed per button rather than following enablement. The
          * whole shape is
@@ -347,7 +347,7 @@ public class ProxyTool implements ToolModule {
             return p;
         }
 
-        /** Toolbar button height, measured from the reference frames. */
+        /** Toolbar button height. */
         private static final int BUTTON_HEIGHT = Ui.tall(22);
         /** The three left-hand buttons: 158 wide at the smallest font, 181 at the usual 13px. */
         private static final int BUTTON_WIDTH = 158 + Math.round(11.5f * Ui.fontGrowth());
@@ -371,7 +371,7 @@ public class ProxyTool implements ToolModule {
         private final JPanel editors = new JPanel(editorCards);
         private boolean refilling;
 
-        /** The queue of held messages: Time, Type, Direction, Method, URL, Status code, Length, as the reference lists them. */
+        /** The queue of held messages: Time, Type, Direction, Method, URL, Status code, Length. */
         private final class QueueModel extends javax.swing.table.AbstractTableModel {
             private final String[] cols = {"Time", "Type", "Direction", "Method", "URL", "Status code", "Length"};
             private final java.text.SimpleDateFormat time = new java.text.SimpleDateFormat("HH:mm:ss d MMM yyyy");
@@ -533,7 +533,7 @@ public class ProxyTool implements ToolModule {
             Ui.styleTable(queue);
             queue.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
             queue.getColumnModel().getColumn(2).setCellRenderer(new DirectionCell());
-            // In the reference's proportions, measured across its window; the columns fill the width.
+            // In fixed proportions; the columns fill the width.
             queue.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
             int[] widths = {158, 89, 214, 144, 1610, 215, 146};
             for (int i = 0; i < widths.length; i++) queue.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
@@ -682,7 +682,7 @@ public class ProxyTool implements ToolModule {
 
         private boolean cardsShowHeld;
 
-        /** The address without its query, as the reference's status line shows it. */
+        /** The address without its query, as the status line shows it. */
         private static String shortUrl(String url) {
             if (url == null) return "";
             int q = url.indexOf('?');
@@ -750,7 +750,7 @@ public class ProxyTool implements ToolModule {
             this.respView = new MessageEditor(ctx, MessageEditor.RESPONSE, false);
 
             Ui.styleTable(table);
-            // Shown in the reference's order: cookies before the time, the listener port before the timer.
+            // In order: cookies before the time, the listener port before the timer.
             table.moveColumn(15, 14);
             table.moveColumn(17, 16);
             // #, host, method, URL, params, edited, status, length, MIME, ext, title, notes, TLS, IP, cookies, time, port, timer
@@ -871,7 +871,7 @@ public class ProxyTool implements ToolModule {
             return box;
         }
 
-        /** The reference leaves 5px more under a block that ends in tick boxes below a table. */
+        /** 5px more under a block that ends in tick boxes below a table. */
         private static JComponent tail() {
             JPanel p = new JPanel(null);
             p.setOpaque(false);
@@ -889,8 +889,7 @@ public class ProxyTool implements ToolModule {
                     "A listener is an address and port where the Proxy accepts requests from your browser. Set your browser to use one of them as its proxy server.",
                     null, new ListenersPanel(ctx, server));
 
-            // The two chains, each with its own switch, as the reference
-            // separates them. The chain itself is evaluated by ProxyRule.
+            // The two chains, each with its own switch. The chain itself is evaluated by ProxyRule.
             JCheckBox interceptReq = option(s, "interceptRequests", true, "Intercept requests based on the following rules:", v -> server.interceptRequests = v);
             page.block("Request interception rules", SettingsPage.Kind.PROJECT,
                     "Which requests are held in the Intercept tab, so that you can read and edit them before they are sent on.",

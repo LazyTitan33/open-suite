@@ -13,7 +13,7 @@ import java.util.List;
  * The include and exclude tables of the target scope.
  *
  * <p>By default each table lists URL prefixes, with "include subdomains" on the
- * include side, and Add opens a small prefix dialog, as the reference does.
+ * include side, and Add opens a small prefix dialog.
  * Ticking "Use advanced scope control" shows the same rules as protocol, host,
  * port and file regexes instead, which is where a rule that cannot be said as
  * a prefix is written. The choice is a project setting.

@@ -56,7 +56,7 @@ public final class SettingsDialog {
         PANES.put(category, pane);
     }
 
-    /** The tree: section -> pages, in the reference order. */
+    /** The tree: section -> pages, in order. */
     /**
      * Every settings page, built. Used by the test that opens all of them: a
      * page that throws on construction takes the whole dialog down, and that
@@ -156,7 +156,7 @@ public final class SettingsDialog {
             openWindow.toFront();
             return;
         }
-        // A window of its own, as the reference's is: titled, resizable, and
+        // A window of its own: titled, resizable, and
         // not modal, so the tools stay usable while it is open.
         final JFrame d = new JFrame("Settings");
         d.setIconImages(AppIcon.images());
@@ -432,7 +432,7 @@ public final class SettingsDialog {
         Rectangle screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         d.setSize(Math.min(screen.width, 1231 + 97 * Ui.fontGrowth()), Math.min(screen.height, 800 + 50 * Ui.fontGrowth()));
         d.setMinimumSize(new Dimension(900, 600));
-        // As the reference opens: only the group of the page in front is unfolded.
+        // On opening, only the group of the page in front is unfolded.
         javax.swing.tree.TreePath chosen = tree.getSelectionPath();
         for (int i = tree.getRowCount() - 1; i >= 0; i--) {
             javax.swing.tree.TreePath row = tree.getPathForRow(i);
@@ -539,7 +539,7 @@ public final class SettingsDialog {
             if (sp.kinds().isEmpty()) return true;
             return sp.kinds().contains(want) || sp.kinds().contains(SettingsPage.Kind.BOTH);
         }
-        // Not built yet: classify by section, as the reference does.
+        // Not built yet: classify by section.
         String sec = p.section() == null ? p.name() : p.section();
         return switch (sec) {
             case "User interface", "Suite", "Extensions" -> want == SettingsPage.Kind.USER;
@@ -696,7 +696,7 @@ public final class SettingsDialog {
     }
 
     /**
-     * The settings of one kind, as the reference keeps them apart: a user
+     * The settings of one kind, kept apart: a user
      * settings file holds user settings only, a project settings file project
      * settings only. This installation's mark and the key that signs it are in
      * neither.
@@ -734,8 +734,7 @@ public final class SettingsDialog {
      */
     /**
      * A sub-tab that is really a button: choosing it opens the Settings window
-     * at {@code category} rather than showing a page with a button on it, which
-     * is what the reference does. The component itself is never seen; the tab
+     * at {@code category} rather than showing a page with a button on it. The component itself is never seen; the tab
      * strip snaps back to where it was.
      *
      * <p>The heading and note are kept for the brief moment the pane is shown

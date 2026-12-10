@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * The Intruder tool: automated customised attacks. Each numbered tab is one
  * attack configuration with its own target, payload positions, payload sets,
- * resource pool and settings, as in the reference; sending a request to
+ * resource pool and settings; sending a request to
  * Intruder opens it in a new tab. Starting an attack opens a results window
  * that fills in as responses arrive.
  */
@@ -94,7 +94,7 @@ public class IntruderTool implements ToolModule {
             final boolean[] leftSide = { ctx != null && "left".equals(ctx.settings().get(IntruderSettingsPanel.SIDE_POSITION, "right")) };
             final boolean startCollapsed = ctx != null && "collapsed".equals(ctx.settings().get(IntruderSettingsPanel.SIDE_MODE, "auto"));
 
-            // Single-view layout, as in the reference: the attack header, target row
+            // Single-view layout: the attack header, target row
             // and positions editor on the left; on the right the Payloads, Resource
             // pool and Settings panes, switched by a vertical tab strip on the edge.
             positions.setTargetRow(target);
@@ -216,7 +216,7 @@ public class IntruderTool implements ToolModule {
         return out;
     }
 
-    /** Rename a tab in the tab itself, as the reference does. */
+    /** Rename a tab in the tab itself. */
     private void renameTab(int i) { opensuite.ui.TabStrip.editTitle(tabs, i); }
 
     private void closeTabs(java.util.function.Predicate<AttackTab> which) {
@@ -235,7 +235,7 @@ public class IntruderTool implements ToolModule {
         t.showPayloadPane();
     }
 
-    /** The right-click menu of one tab's header, as the reference offers it. */
+    /** The right-click menu of one tab's header. */
     private JPopupMenu tabMenu(Component c) {
         JPopupMenu m = new JPopupMenu();
         if (!(c instanceof AttackTab tab)) return m;
@@ -470,7 +470,7 @@ public class IntruderTool implements ToolModule {
         s.set(IntruderSettingsPanel.LISTS, "custom");
     }
 
-    /** The reference's Intruder menu; built afresh each time it opens, so its ticks and tab list are current. */
+    /** The Intruder menu; built afresh each time it opens, so its ticks and tab list are current. */
     @Override public JMenu[] menus() {
         JMenu menu = new JMenu("intruder");
         menu.addMenuListener(new javax.swing.event.MenuListener() {

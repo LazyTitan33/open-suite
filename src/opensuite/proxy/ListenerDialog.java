@@ -6,7 +6,7 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * Add or edit one proxy listener, over the five tabs the reference uses:
+ * Add or edit one proxy listener, over five tabs:
  * Binding, Request handling, Certificate, TLS Protocols and HTTP.
  *
  * <p>Returns the edited configuration, or null when the dialog is cancelled.
@@ -121,7 +121,7 @@ final class ListenerDialog {
         JPanel tlsTab = tab("The TLS protocols this listener offers when it negotiates TLS with the browser. If TLS negotiation is failing, ask for particular protocols here.", tlsBody);
 
         // ---- HTTP ----------------------------------------------------------
-        // Shown as the reference has it, greyed out: the listener does not offer h2 yet.
+        // Shown greyed out: the listener does not offer h2 yet.
         JCheckBox http2 = opensuite.ui.settings.SettingsPage.notYet(Ui.check("Support HTTP/2", l.http2), opensuite.ui.Unbuilt.PROXY_H2);
         JPanel httpBody = new JPanel();
         httpBody.setLayout(new BoxLayout(httpBody, BoxLayout.Y_AXIS));

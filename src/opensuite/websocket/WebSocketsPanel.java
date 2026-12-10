@@ -17,10 +17,10 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * Proxy > WebSockets history, laid out as the reference's: the filter bar, a
+ * Proxy > WebSockets history: the filter bar, a
  * table of every message relayed, and the chosen message below with the
  * Inspector and Notes beside it. Messages are held and edited in Proxy >
- * Intercept, and sent again from Repeater, as in the reference.
+ * Intercept, and sent again from Repeater.
  */
 public class WebSocketsPanel extends JPanel {
 
@@ -63,7 +63,7 @@ public class WebSocketsPanel extends JPanel {
         Ui.styleTable(table);
         table.setRowSorter(sorter);
         sorter.setSortKeys(List.of(new RowSorter.SortKey(0, SortOrder.ASCENDING)));
-        // #, URL, Direction, Edited, Length, Notes, TLS, Time, Listener port, WebSocket ID: the reference's proportions.
+        // #, URL, Direction, Edited, Length, Notes, TLS, Time, Listener port, WebSocket ID: their proportions.
         Ui.distributeWidths(table, 82, 450, 224, 120, 150, 224, 90, 180, 180, 210);
         table.getColumnModel().getColumn(2).setCellRenderer(new DirectionCell());
         DefaultTableCellRenderer left = new DefaultTableCellRenderer();
@@ -90,7 +90,7 @@ public class WebSocketsPanel extends JPanel {
         content.add(filterBar(), BorderLayout.NORTH);
         content.add(split, BorderLayout.CENTER);
 
-        // Until a message has been seen the page says so, as the reference does.
+        // Until a message has been seen the page says so.
         JButton open = Ui.primaryButton("Open browser", "Launch a browser routed through the proxy");
         open.addActionListener(e -> {
             for (Frame f : Frame.getFrames()) if (f instanceof SuiteFrame sf) { sf.launchBrowserPublic(); break; }
@@ -221,7 +221,7 @@ public class WebSocketsPanel extends JPanel {
 
     // ---------------- row menu ----------------
 
-    /** The right-click menu on a row, in the reference's order. */
+    /** The right-click menu on a row, in order. */
     JPopupMenu rowMenu() {
         JPopupMenu menu = new JPopupMenu();
         WebSocketMessage first = selected();
@@ -317,7 +317,7 @@ public class WebSocketsPanel extends JPanel {
     private void sendToRepeater() {
         WebSocketMessage m = selected();
         if (m == null) return;
-        // A closed connection still goes along, so the tab shows its address and offers Reconnect, as the reference does.
+        // A closed connection still goes along, so the tab shows its address and offers Reconnect.
         ctx.sendFrame("repeater", m, connection(m));
     }
 

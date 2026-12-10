@@ -61,7 +61,7 @@ public final class HistoryFilterTest {
             }
         });
 
-        Harness.test("the site map starts the way the reference does", () -> {
+        Harness.test("the site map starts with its default filter", () -> {
             HistoryFilter f = HistoryFilter.siteMapDefaults();
             Expect.equal(f.summary(),
                     "Hiding not found items; hiding CSS, image and general binary content; hiding 4xx responses; hiding empty folders",
@@ -72,7 +72,7 @@ public final class HistoryFilterTest {
             Expect.isTrue(f.test(entry("/", 200, "text/html")), "a page shows");
         });
 
-        Harness.test("the proxy history starts the way the reference does", () -> {
+        Harness.test("the proxy history starts with its default filter", () -> {
             HistoryFilter f = HistoryFilter.proxyDefaults();
             Expect.equal(f.summary(), "Hiding CSS and image content; hiding specific extensions", "bar text");
             Expect.isFalse(f.test(entry("/app.js", 200, "text/html")), "js extension hidden");

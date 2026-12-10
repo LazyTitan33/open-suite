@@ -111,7 +111,7 @@ public class RepeaterTool implements ToolModule {
         }
     }
 
-    /** The choices under the Send arrow of a grouped tab, as the reference lists them. */
+    /** The choices under the Send arrow of a grouped tab. */
     enum SendMode {
         CURRENT("Send (current tab)"),
         SEQUENCE_SINGLE("Send group in sequence (single connection)"),
@@ -133,7 +133,7 @@ public class RepeaterTool implements ToolModule {
     }
 
     /** Colours new groups take, in turn. */
-    /** The colours a group may take, as the reference offers them: seven soft, a grey, seven strong. */
+    /** The colours a group may take: seven soft, a grey, seven strong. */
     private static final Color[] GROUP_COLORS = {
             new Color(0xDD, 0xDD, 0xFB), new Color(0xFB, 0xD9, 0xD9), new Color(0xFB, 0xE2, 0xCC), new Color(0xD2, 0xEE, 0xD2),
             new Color(0xDB, 0xE7, 0xFB), new Color(0xCD, 0xF1, 0xF6), new Color(0xF8, 0xD8, 0xF2), new Color(0xB9, 0xB9, 0xB9),
@@ -149,7 +149,7 @@ public class RepeaterTool implements ToolModule {
     private boolean groupChanging;
     private boolean selectingHeader;
 
-    /** Rename a tab in the tab itself, as the reference does. */
+    /** Rename a tab in the tab itself. */
     private void renameTab(int i) { opensuite.ui.TabStrip.editTitle(tabs, i); }
 
     private void reopenClosed() {
@@ -162,7 +162,7 @@ public class RepeaterTool implements ToolModule {
     /** The menu of the "+" tab: what can be opened, and what can be done to the strip. */
     private JPopupMenu plusMenu() {
         JPopupMenu m = new JPopupMenu();
-        // The reference's marks: a plain plus, a bin, a curved arrow; a rule above and below Close all tabs.
+        // The marks: a plain plus, a bin, a curved arrow; a rule above and below Close all tabs.
         add(m, "New HTTP tab", Glyphs.plus(15, Theme.ICON), this::newBlankTab);
         add(m, "New WebSocket tab", Glyphs.websocket(15, Theme.ICON), this::newWebSocketTab);
         add(m, "New tab group", Glyphs.tabGroup(15, Theme.ICON), () -> newGroupDialog(null));
@@ -283,7 +283,7 @@ public class RepeaterTool implements ToolModule {
             swatches[k] = b;
         }
 
-        // Laid out as the reference's window: the name, the tick list with Select all at its right,
+        // The window: the name, the tick list with Select all at its right,
         // the row of colours, then Cancel and the one coloured button.
         JLabel all = new JLabel("<html><u>Select all</u></html>");
         all.setFont(Ui.PLAIN);
@@ -761,7 +761,7 @@ public class RepeaterTool implements ToolModule {
             g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
             int w = getWidth(), h = getHeight();
             boolean open = !group.collapsed && !group.members.isEmpty();
-            // One bar with its tabs, as the reference draws it: the group's colour inside a hairline of a
+            // One bar with its tabs: the group's colour inside a hairline of a
             // deeper shade. An open group's tabs continue the bar, so this part runs on past its right edge.
             java.awt.geom.RoundRectangle2D.Float bar = new java.awt.geom.RoundRectangle2D.Float(0, 0, open ? w + 20 : w, h, 8, 8);
             g.clipRect(0, 0, w, h);
@@ -1240,7 +1240,7 @@ public class RepeaterTool implements ToolModule {
 
     @Override public boolean alwaysTabbed() { return false; }
 
-    /** The reference's Repeater menu: the front tab's settings, then its request's actions. Filled each time it opens. */
+    /** The Repeater menu: the front tab's settings, then its request's actions. Filled each time it opens. */
     @Override public JMenu[] menus() {
         JMenu menu = new JMenu("repeater");
         menu.addMenuListener(new javax.swing.event.MenuListener() {
@@ -1334,7 +1334,7 @@ public class RepeaterTool implements ToolModule {
     }
 
     /**
-     * "New WebSocket tab", as the reference does it: an empty tab, and the
+     * "New WebSocket tab": an empty tab, and the
      * "Select WebSocket" window over it at once. New WebSocket there offers
      * the HTTP tab in front's host first.
      */
@@ -1358,7 +1358,7 @@ public class RepeaterTool implements ToolModule {
         return tab;
     }
 
-    /** The right-click menu on a WebSocket tab's history row, in the reference's order. */
+    /** The right-click menu on a WebSocket tab's history row, in order. */
     private JPopupMenu webSocketRowMenu(WebSocketTab tab) {
         JPopupMenu m = new JPopupMenu();
         boolean row = tab.hasSelection();
@@ -1491,7 +1491,7 @@ public class RepeaterTool implements ToolModule {
         private final JLabel status = Ui.label("ready");
         private final JLabel lengthLabel = Ui.label("");
         private final JButton go = Ui.primaryButton("Send", "Send the request");
-        /** Joined to Send in a grouped tab: what Send does there, as in the reference. */
+        /** Joined to Send in a grouped tab: what Send does there. */
         private final JButton sendArrow = Ui.primaryButton("", "Group send options");
         private final JButton cancel = Ui.button("Cancel");
         private final opensuite.ui.SplitButton prev = new opensuite.ui.SplitButton(false, "Previous request and response in this tab");
@@ -1583,7 +1583,7 @@ public class RepeaterTool implements ToolModule {
                 if (p.equals("80") && https.isSelected()) port.setText("443");
                 else if (p.equals("443") && !https.isSelected()) port.setText("80");
             });
-            // Laid out to the reference's measure: the note on two lines, a gap, the
+            // Laid out as: the note on two lines, a gap, the
             // two inputs at one width with their tick boxes set in under them, and
             // room above the buttons.
             JTextArea about = Ui.note("The server this request is sent to.");
@@ -1595,7 +1595,7 @@ public class RepeaterTool implements ToolModule {
                     Ui.form("Host:", host), sni, Box.createVerticalStrut(8), Ui.form("Port:", port), https);
             form.setBorder(Ui.pad(0, 0, 22, 0));
             form.setPreferredSize(new Dimension(291, form.getPreferredSize().height));
-            // The reference has OK first and Cancel after it here. Option windows lay their
+            // OK comes first and Cancel after it here. Option windows lay their
             // buttons out last to first, so the choices are given in that order.
             String[] choices = { "Cancel", "OK" };
             int chosen = JOptionPane.showOptionDialog(this, form, "Configure target details", JOptionPane.DEFAULT_OPTION,
@@ -1747,7 +1747,7 @@ public class RepeaterTool implements ToolModule {
                 ask.start();
             }
 
-            // Layout, as in the reference: Send, gear, Cancel, back / forward with
+            // Layout: Send, gear, Cancel, back / forward with
             // history menus and the AI-free toolbar on the left; the target with
             // its edit pencil, the HTTP version chip and help on the right.
             cancel.setEnabled(false);
@@ -1802,7 +1802,7 @@ public class RepeaterTool implements ToolModule {
             JButton help = opensuite.ui.Glyphs.button(opensuite.ui.Glyphs.help(), "About Repeater", () -> JOptionPane.showMessageDialog(this,
                     "Edit the request in the left pane and click Send. The response is shown in the right pane.\n"
                   + "Use the arrows to navigate this tab's history and the pencil to edit the target.", "Repeater", JOptionPane.INFORMATION_MESSAGE));
-            // The reference's thin pencil and help ring, the same as on a WebSocket tab.
+            // The thin pencil and help ring, the same as on a WebSocket tab.
             JButton pencil = opensuite.ui.Glyphs.button(opensuite.ui.Glyphs.headerPencil(Theme.TEXT), "Configure target details", this::configureTarget);
             pencil.setBorder(null);
             help.setIcon(opensuite.ui.Glyphs.headerHelp(Theme.TEXT));
@@ -1998,7 +1998,7 @@ public class RepeaterTool implements ToolModule {
         /**
          * Read the tab on the event thread: where it goes, what is sent and how, as the settings stand now.
          * Null, with the reason in the status, when it cannot be sent. With {@code askForTarget} a tab with
-         * no target asks for one, as the reference does; without it the tab says it has none.
+         * no target asks for one; without it the tab says it has none.
          */
         Prepared prepare(boolean askForTarget) {
             if (hostField.getText().trim().isEmpty()) {

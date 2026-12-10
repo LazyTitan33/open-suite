@@ -184,7 +184,7 @@ public final class RenderBrowser {
     }
 
     /**
-     * The largest response a page is handed, unpacked: the reference's limit,
+     * The largest response a page is handed, unpacked: 75 MiB at most,
      * or less where there is little memory. A larger one fails, as a request
      * the network refused.
      */
@@ -476,7 +476,7 @@ public final class RenderBrowser {
         return new HttpMessage(b.toString().getBytes(StandardCharsets.ISO_8859_1));
     }
 
-    /** How many requests one request of a page may become, each sent on by the last, before it is given up: the reference's number. */
+    /** How many requests one request of a page may become, each sent on by the last, before it is given up: 10. */
     static final int MAX_HOPS = 10;
 
     /**
@@ -570,7 +570,7 @@ public final class RenderBrowser {
             if (hop > 0 && verdict(at, "Other", false, true, ownPort) != Verdict.FETCH) return null;
             Address a = Address.parse(at);
             if (a == null) return null;
-            // The suite's own timeouts apply, as the reference's do. A page that is let go takes its requests with it.
+            // The suite's own timeouts apply. A page that is let go takes its requests with it.
             HttpClient.Options opt = new HttpClient.Options();
             opt.followRedirects = false;   // followed here, so that each address is asked about
             opt.unpackGzip = false;        // unpacked as it is handed over, to no more than a page is given

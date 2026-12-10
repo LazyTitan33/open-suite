@@ -93,7 +93,7 @@ public class Scope implements Serializable {
             if (!h.equals(pHost) && !(subdomains && h.endsWith("." + pHost))) return false;
             if (pPort > 0 && svc.port() != pPort) return false;
             if (pPath.isEmpty() || pPath.equals("/")) return true;
-            // A plain prefix, as the reference matches it: /app covers /app,
+            // A plain prefix: /app covers /app,
             // /app/login and /application alike.
             return (path == null ? "/" : path).startsWith(pPath);
         }
@@ -288,7 +288,7 @@ public class Scope implements Serializable {
     private final List<Rule> include = new CopyOnWriteArrayList<>();
     private final List<Rule> exclude = new CopyOnWriteArrayList<>();
 
-    /** A scope starts with nothing included and nothing excluded, as the reference's does. */
+    /** A scope starts with nothing included and nothing excluded. */
     public Scope() {}
 
     public List<Rule> include() { return include; }

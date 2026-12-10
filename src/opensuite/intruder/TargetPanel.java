@@ -7,7 +7,7 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * The attack target as a single row under the attack type, as in the reference:
+ * The attack target as a single row under the attack type:
  * the target URL and whether the request's Host header should be rewritten to
  * match it. The URL is filled in automatically when a request is sent to
  * Intruder.
@@ -23,7 +23,7 @@ public class TargetPanel extends JPanel {
         url.setToolTipText("URL of the target server for the attack");
         url.putClientProperty("JTextField.placeholderText", "https://host");
         updateHost.setToolTipText("Update the request's Host header to match the target URL");
-        // As in the reference: a plain label, the field across the row, the tick at its end.
+        // A plain label, the field across the row, the tick at its end.
         add(Ui.label("Target"), BorderLayout.WEST);
         add(url, BorderLayout.CENTER);
         updateHost.setBorder(Ui.pad(0, 2, 0, 2));

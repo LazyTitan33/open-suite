@@ -55,7 +55,7 @@ public class PayloadsPanel extends JPanel {
             }
         });
 
-        // Everything scrolls as one column, as the reference's side panel does:
+        // Everything scrolls as one column, as a side panel does:
         // the payload position, then the set in front (its type, the two
         // counts and its sections).
         JPanel top = opensuite.ui.Sections.column(0, Ui.labelled("Payload position:", LABEL_WIDTH, setCombo, 22));
@@ -89,7 +89,7 @@ public class PayloadsPanel extends JPanel {
             setCombo.addItem("No payload positions configured");
         } else {
             // One set shared by every position (sniper, battering ram) is named
-            // for what it does, as in the reference; otherwise the sets are numbered.
+            // for what it does; otherwise the sets are numbered.
             if (activeSetCount == 1) setCombo.addItem("All payload positions");
             else for (int i = 1; i <= activeSetCount; i++) setCombo.addItem(String.valueOf(i));
             setCombo.setSelectedIndex(keep);

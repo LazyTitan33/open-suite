@@ -12,7 +12,7 @@ import java.awt.*;
  */
 public final class LineGutter extends JComponent {
 
-    /** The reference's line-number grey. */
+    /** The line-number grey. */
     private static final Color GUTTER_TEXT = Theme.dark ? new Color(0x8A, 0x8A, 0x8A) : new Color(0x78, 0x78, 0x78);
 
 

@@ -75,7 +75,7 @@ public class NewScanWizard extends JDialog {
         apiDefinition.onChange(() -> apiDetails.show(apiDefinition.endpoints(), apiDefinition.source(), apiDefinition.baseUrl()));
 
         railPanel.setLayout(new BoxLayout(railPanel, BoxLayout.Y_AXIS));
-        // The step list is a narrow white column with a line down its right side, as the reference's.
+        // The step list is a narrow white column with a line down its right side.
         railPanel.setBackground(Theme.CARD);
         JPanel railWrap = new JPanel(new BorderLayout());
         railWrap.add(railPanel, BorderLayout.NORTH);
@@ -91,7 +91,7 @@ public class NewScanWizard extends JDialog {
         selectStep(0);
         revealSteps(false);
 
-        // The reference's proportions: 970 by 820 at the 13px font, so the scan type cards wrap their text.
+        // The proportions: 970 by 820 at the 13px font, so the scan type cards wrap their text.
         setSize(840 + 65 * Ui.fontGrowth(), 700 + 60 * Ui.fontGrowth());
         setLocationRelativeTo(owner);
     }
@@ -235,7 +235,7 @@ public class NewScanWizard extends JDialog {
     /**
      * One scan type to choose: a rounded grey card with its dot to the left of
      * its name and description. The chosen card is white with a thin blue
-     * line around it, as the reference draws it.
+     * line around it.
      */
     private JComponent typeCard(JRadioButton radio, String title, String desc) {
         JPanel card = new JPanel(new BorderLayout(14, 0)) {

@@ -128,7 +128,7 @@ public class DashboardTool implements ToolModule {
     private final JLabel cfgConfig = Ui.label("");
 
     // Task progress: the metrics we can source honestly from the ZAP engine,
-    // shown in two columns matching the reference layout. Pending items and
+    // shown in two columns. Pending items and
     // network errors are not reported by the engine we poll, so they are left
     // out rather than shown as a fixed zero.
     private final JLabel progTotalItems   = Ui.label("");
@@ -254,7 +254,7 @@ public class DashboardTool implements ToolModule {
         issueRequestTab.add(issueRequest, BorderLayout.CENTER);
         issueResponseTab.add(issueResponse, BorderLayout.CENTER);
 
-        // The two default tasks, as the reference starts with: a live passive
+        // The two default tasks: a live passive
         // crawl and a live passive audit, both capturing from the Proxy. Scans
         // the user starts add their own tasks on top of these.
         liveCrawl = new ScanTask(ScanTask.Type.LIVE_PASSIVE,
@@ -365,7 +365,7 @@ public class DashboardTool implements ToolModule {
                 () -> { if (ctx != null && ctx.frame() instanceof opensuite.ui.SuiteFrame sf) sf.selectTool("discover"); }));
         // The pane is 400 wide. When the title, the two buttons and the three
         // marks do not fit on one line (they do not at the usual desktop font
-        // size), the marks drop to a line of their own, as in the reference.
+        // size), the marks drop to a line of their own.
         int oneLine = Ui.heading("Tasks").getPreferredSize().width + 20 + btns.getPreferredSize().width + 20 + marks.getPreferredSize().width;
         if (oneLine <= 400 - 30) {
             btns.add(Box.createHorizontalStrut(20));
@@ -607,7 +607,7 @@ public class DashboardTool implements ToolModule {
 
     /**
      * Crawl view: a live Logger of the scan's HTTP traffic (table + request and
-     * response viewer), plus an Event log tab, like the reference crawl window.
+     * response viewer), plus an Event log tab.
      */
     private JComponent buildCrawlCard() {
         JPanel p = new JPanel(new BorderLayout(0, 6));
@@ -699,7 +699,7 @@ public class DashboardTool implements ToolModule {
         summaryTable.setRowSorter(new opensuite.ui.NumberSorter<>(summaryTable.getModel()));
         Ui.distributeWidths(summaryTable, 260, 230, 170);
         summaryIssueIconColumn(summaryTable, 0);   // glyph icon before the issue type
-        // Clicking an issue here opens it: the Issues tab comes forward with that issue selected, as the reference does.
+        // Clicking an issue here opens it: the Issues tab comes forward with that issue selected.
         summaryTable.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override public void mouseClicked(java.awt.event.MouseEvent e) {
                 if (!SwingUtilities.isLeftMouseButton(e)) return;
@@ -911,7 +911,7 @@ public class DashboardTool implements ToolModule {
         @Override public Object getValueAt(int r, int c) { return rows.get(r)[c]; }
     }
 
-    /** A human-readable label for a scan task type, as the reference shows. */
+    /** A human-readable label for a scan task type. */
     private static String typeLabel(ScanTask.Type type) {
         return switch (type) {
             case LIVE_PASSIVE -> "Live audit";
@@ -1012,7 +1012,7 @@ public class DashboardTool implements ToolModule {
     /** The colour of a link in a card heading: a deep shade of the accent, underlined. */
     private static Color linkColour() { return Theme.dark ? Theme.shade(Theme.ACCENT, 1.45f) : Theme.shade(Theme.ACCENT, 0.8f); }
 
-    /** An underlined link, as the reference uses for a card's action. */
+    /** An underlined link, for a card's action. */
     private static JLabel accentLink(String text, Runnable onClick) {
         JLabel l = new JLabel(text) {
             @Override protected void paintComponent(Graphics g) {
@@ -1176,7 +1176,7 @@ public class DashboardTool implements ToolModule {
     private final JLabel capItemsDone   = Ui.bold("Audit items completed:");
     private final JLabel capRequests    = Ui.bold("Requests:");
 
-    /** Give the summary table a light header with a bottom rule, like the reference. */
+    /** Give the summary table a light header with a bottom rule. */
     private static void lightHeader(JTable t) {
         javax.swing.table.JTableHeader h = t.getTableHeader();
         h.setBackground(Theme.HEADER);
@@ -1264,7 +1264,7 @@ public class DashboardTool implements ToolModule {
         issuesTable.getSelectionModel().addListSelectionListener(this::onIssueRowSelected);
         opensuite.ui.IssueMenu.install(issuesTable, ctx, r -> issuesModel.issueAt(issuesTable.convertRowIndexToModel(r)));
 
-        // Newest first, as the reference lists them; the Time column sorts by the moment, not its text.
+        // Newest first; the Time column sorts by the moment, not its text.
         javax.swing.table.TableRowSorter<IssueTableModel> sorter = new javax.swing.table.TableRowSorter<>(issuesModel);
         sorter.setComparator(0, (x, y) -> Long.compare(IssueTableModel.moment(x), IssueTableModel.moment(y)));
         issuesTable.setRowSorter(sorter);
@@ -1310,7 +1310,7 @@ public class DashboardTool implements ToolModule {
                 chips.add(Box.createVerticalStrut(7));
             }
             chips.add(filterRule());
-            // The reference heads the confidence group with Verified. No issue here is marked verified,
+            // Verified heads the confidence group. No issue here is marked verified,
             // so the chip is shown and kept, and hides nothing.
             chips.add(filterChip("Verified", verified[0], on -> verified[0] = on));
             chips.add(Box.createVerticalStrut(7));
@@ -1361,7 +1361,7 @@ public class DashboardTool implements ToolModule {
         issueDetail.setEditable(false);
         issueDetail.setFont(Ui.PLAIN);
 
-        // Request and Response each have a tab of their own, as the reference has them.
+        // Request and Response each have a tab of their own.
         // The advisory under its heading: the issue's badge and name, and a button that copies the advisory.
         issueHeading.setFont(Ui.BOLD.deriveFont(Ui.BOLD.getSize2D() + 2f));
         issueHeading.setIconTextGap(9);
@@ -1393,7 +1393,7 @@ public class DashboardTool implements ToolModule {
         Ui.styleTable(issueLog);
         Ui.distributeWidths(issueLog, 450, 225, 340, 450);
 
-        // As the reference: Advisory, Path to issue and Log, then "In-band | Request | Response" in one box.
+        // Advisory, Path to issue and Log, then "In-band | Request | Response" in one box.
         JTabbedPane detailTabs = new JTabbedPane();
         detailTabs.setUI(new opensuite.ui.theme.GroupedTabbedPaneUI(3));
         detailTabs.setFont(Ui.PLAIN);
@@ -1608,7 +1608,7 @@ public class DashboardTool implements ToolModule {
         eventsShown = shown;
         eventModel.setRowCount(0);
         java.text.SimpleDateFormat when = new java.text.SimpleDateFormat("HH:mm:ss d MMM yyyy");
-        // Newest first, as the reference lists its events.
+        // Newest first.
         for (int i = lines.size() - 1; i >= 0; i--) {
             ScanTask.Event e = lines.get(i);
             eventModel.addRow(new Object[]{when.format(new java.util.Date(e.at())), eventType(e.line()), "Task " + t.number, e.line()});
@@ -3047,7 +3047,7 @@ public class DashboardTool implements ToolModule {
             progItemsDone.setText("0");
         }
 
-        // Newest first, each line led by a prompt mark, as the reference lists them.
+        // Newest first, each line led by a prompt mark.
         java.util.List<String> lines = new ArrayList<>(t.logLines());
         java.util.Collections.reverse(lines);
         StringBuilder logText = new StringBuilder();
@@ -3280,7 +3280,7 @@ public class DashboardTool implements ToolModule {
             for (opensuite.core.Scope.Rule r : custom.exclude()) own.exclude().add(r);
         }
 
-        // The card reads like the reference: what the job is, of what, and the
+        // The card reads: what the job is, of what, and the
         // configuration it runs with, e.g. "Crawl and audit of host" over
         // "Crawl and audit - Lightweight".
         // The port is part of the name when it is not the usual one: two sites on one host are two things.
@@ -3532,7 +3532,7 @@ public class DashboardTool implements ToolModule {
             catch (java.text.ParseException e) { return 0; }
         }
 
-        /** The host as the reference writes it: with its scheme. */
+        /** The host with its scheme. */
         private static String site(Issue i) { return i.service() == null ? i.host() : i.service().url(); }
 
         IssueTableModel(String[] columns) {

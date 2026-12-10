@@ -288,7 +288,7 @@ public final class ScanConfigPanel extends JPanel {
         return s;
     }
 
-    /** A plain box for a number, as the reference has them: no arrows, and empty where a limit is not set. */
+    /** A plain box for a number: no arrows, and empty where a limit is not set. */
     private static JTextField num(String value, int width) {
         JTextField f = Ui.field(value);
         f.setColumns(0);
@@ -856,7 +856,7 @@ public final class ScanConfigPanel extends JPanel {
             remove.addActionListener(e -> { int i = t.getSelectedRow(); if (i >= 0) { rules.remove(i); model.fireTableDataChanged(); } });
             add(Ui.buttonColumn(add, edit, remove), BorderLayout.WEST);
             JScrollPane sp = Ui.scroll(t);
-            sp.setPreferredSize(new Dimension(560, 26 + 6 * t.getRowHeight()));   // the heading and six rows, as the reference shows
+            sp.setPreferredSize(new Dimension(560, 26 + 6 * t.getRowHeight()));   // the heading and six rows
             add(sp, BorderLayout.CENTER);
         }
         private SkipRule dialog(SkipRule editing) {

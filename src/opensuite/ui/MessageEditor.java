@@ -61,11 +61,11 @@ public class MessageEditor extends JPanel {
      */
     private static final int MAX_DISPLAY_LINE_CHARS = 8 * 1024;
 
-    /** A response editor at least this wide opens with its Inspector docked, as in the reference. */
+    /** A response editor at least this wide opens with its Inspector docked. */
     private static final int INSPECTOR_AUTO_OPEN_WIDTH = 820;
 
     // Syntax colours for request and response highlighting.
-    // Syntax colours, measured from the reference: header names navy, parameter
+    // Syntax colours: header names navy, parameter
     // and attribute names blue with their values dark red, tag names magenta,
     // declarations, comments and JSON strings green. The start line is plain.
     private static final Color C_HEADER_NAME = Theme.CODE_NAME;
@@ -170,8 +170,7 @@ public class MessageEditor extends JPanel {
      * a space, so such a line cannot be folded at all; it overflows the pane
      * and is clipped, and because the pane still reports that it fits the
      * viewport no scroll bar appears to reach the rest. Reporting a minimum
-     * width of zero lets the line fold mid-token instead, which is what the
-     * reference does.
+     * width of zero lets the line fold mid-token instead.
      */
     private static final class CharWrapKit extends javax.swing.text.StyledEditorKit {
         private final javax.swing.text.ViewFactory factory = elem -> {
@@ -246,7 +245,7 @@ public class MessageEditor extends JPanel {
         prettyPane.setEditorKit(new CharWrapKit());
         prettyPane.setFont(Ui.MONO);
         prettyPane.setEditable(editable);
-        prettyPane.setBackground(Theme.CONTENT);   // white, like the reference request/response editors
+        prettyPane.setBackground(Theme.CONTENT);   // white
         prettyPane.setMargin(new Insets(2, 5, 2, 4));
         rawArea.setMargin(new Insets(2, 5, 2, 4));
 
@@ -291,7 +290,7 @@ public class MessageEditor extends JPanel {
         noteLabel.setForeground(Theme.MUTED);
         noteLabel.setBorder(Ui.pad(3, 8, 3, 8));
         noteLabel.setVisible(false);
-        // The icons sit on the tab row's right end, like the reference, so the
+        // The icons sit on the tab row's right end, so the
         // tabs and the icons share one line.
         final JComponent icons = buildToolbar();
         final JLayeredPane layer = new JLayeredPane();
@@ -316,7 +315,7 @@ public class MessageEditor extends JPanel {
                 icons.setBounds(w - d.width - 4, Math.max(0, (rowH - 3 - d.height) / 2 + 1), d.width, d.height);
             }
         });
-        // The pane's heading, as the reference has above every message view.
+        // The pane's heading, above every message view.
         titleLabel.setText((flags & RESPONSE) != 0 && (flags & REQUEST) == 0 ? "Response" : "Request");
         titleLabel.setFont(Ui.HEADING);
         titleBar.setOpaque(true);
@@ -362,7 +361,7 @@ public class MessageEditor extends JPanel {
         installEncodeAsYouType(prettyPane);
         installEncodeAsYouType(rawArea);
 
-        // Editor shortcuts the reference provides: undo/redo and delete-line.
+        // Editor shortcuts: undo/redo and delete-line.
         EditorKeys.install(rawArea);
         EditorKeys.install(prettyPane);
     }
@@ -443,8 +442,8 @@ public class MessageEditor extends JPanel {
     private boolean inspectorOnly;
 
     /**
-     * A message with no headers, such as a WebSocket message: the reference
-     * offers only Pretty, Raw and Hex for it, and no "Hide headers".
+     * A message with no headers, such as a WebSocket message:
+     * only Pretty, Raw and Hex are offered for it, and no "Hide headers".
      */
     public void setHeaderless() {
         headerless = true;
@@ -476,7 +475,7 @@ public class MessageEditor extends JPanel {
      * The view marks at the right end of the tab row: hide non-printing
      * characters, word wrap (a filled blue square while on), show line endings
      * and the actions menu. Each sits in its own fixed cell so the four keep
-     * the reference's spacing whatever their glyphs measure.
+     * their spacing whatever their glyphs measure.
      */
     private JComponent buildToolbar() {
         JPanel bar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
@@ -536,7 +535,7 @@ public class MessageEditor extends JPanel {
     }
 
     /**
-     * The reference stands these two marks in a box of the editor's own colour
+     * These two marks stand in a box of the editor's own colour
      * with rounded corners: all that shows of it is the page colour at its
      * four corners. Drawn the same, 17 by 18 about the mark's centre.
      */
@@ -555,7 +554,7 @@ public class MessageEditor extends JPanel {
 
     /**
      * An open eye with a filled pupil and a stroke through it from corner to
-     * corner, 18 by 16, as the reference draws "Hide headers".
+     * corner, 18 by 16, for "Hide headers".
      */
     private static Icon eyeOffIcon() {
         java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(18, 16, java.awt.image.BufferedImage.TYPE_INT_ARGB);
@@ -576,7 +575,7 @@ public class MessageEditor extends JPanel {
     /** The right edge: a vertical Inspector / Notes strip whose buttons flyout a panel. */
     private boolean inspectorDecided;
 
-    /** Keep the Inspector folded until it is asked for, as the reference's WebSockets history does. */
+    /** Keep the Inspector folded until it is asked for, as in the WebSockets history. */
     public void keepInspectorClosed() { inspectorDecided = true; }
 
     /** Dock the Inspector open once, the first time this editor is shown at a real width. */
@@ -642,8 +641,7 @@ public class MessageEditor extends JPanel {
         dock.add(flyout, BorderLayout.CENTER);
         dock.add(stripWrap, BorderLayout.EAST);
 
-        // The reference opens the Inspector docked beside the response. Do the
-        // same the first time this editor is laid out, but only where there is
+        // Open the Inspector docked beside the response the first time this editor is laid out, but only where there is
         // room for it: in a narrow pane it would leave no space for the message.
         addComponentListener(new java.awt.event.ComponentAdapter() {
             @Override public void componentResized(java.awt.event.ComponentEvent e) { autoOpenInspector(); }
@@ -708,7 +706,7 @@ public class MessageEditor extends JPanel {
 
     /** Two arrows either side of a rule: pointing apart to expand all, together to collapse all. */
     private static Icon spreadIcon(boolean apart) {
-        // Solid bars and filled arrowheads, as the reference draws Expand all and Collapse all.
+        // Solid bars and filled arrowheads for Expand all and Collapse all.
         java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(16, 16, java.awt.image.BufferedImage.TYPE_INT_ARGB);
         Graphics2D g = img.createGraphics();
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -733,7 +731,7 @@ public class MessageEditor extends JPanel {
         return new ImageIcon(img);
     }
 
-    /** The Notes flyout: a plain place to write, with nothing above it, as in the reference. */
+    /** The Notes flyout: a plain place to write, with nothing above it. */
     private JComponent notesPanel() {
         JPanel p = new JPanel(new BorderLayout());
         p.setOpaque(false);
@@ -884,7 +882,7 @@ public class MessageEditor extends JPanel {
 
     /**
      * The search options, opened by the cog beside the search box: three tick
-     * boxes in a small panel above it, as in the reference. They are the same
+     * boxes in a small panel above it. They are the same
      * settings Settings > User interface > Message editor holds, so a change
      * here is kept and reaches every editor.
      */
@@ -2059,10 +2057,10 @@ public class MessageEditor extends JPanel {
         if (text == null) return "";
         try {
             return switch (codec) {
-                // A plus is a space in URL encoding, as the reference's Inspector reads it.
+                // A plus is a space in URL encoding.
                 case "URL encoding" -> Convert.urlDecode(text.replace('+', ' '));
                 case "HTML encoding" -> Convert.htmlDecode(text);
-                // Text that is not Base64 is left as it is, as the reference leaves it.
+                // Text that is not Base64 is left as it is.
                 case "Base64" -> text.matches("[A-Za-z0-9+/]+={0,2}") && text.length() % 4 != 1 ? Convert.base64Decode(text) : text;
                 case "Base64 URL" -> text.matches("[A-Za-z0-9_-]+={0,2}") && text.length() % 4 != 1 ? Convert.base64UrlDecode(text) : text;
                 default -> text;
@@ -2155,10 +2153,10 @@ public class MessageEditor extends JPanel {
             JPanel none = EmptyState.of(boxed(EmptyState.art(0.7), 97, 100), 32, "Inspector",
                     "The Inspector breaks the current message into its parts, such as parameters, cookies and headers, which can be read and edited there without touching the raw text.",
                     250, Theme.BG, EmptyState.learnMore());
-            // Centred a little above the middle of the pane, as the reference places it.
+            // Centred a little above the middle of the pane.
             none.setBorder(Ui.pad(0, 0, 12, 0));
             holder.add(none, "empty");
-            // A WebSocket message has no parameters, cookies or headers: the reference says what is left to do.
+            // A WebSocket message has no parameters, cookies or headers: the pane says what is left to do.
             JPanel noneWs = EmptyState.of(boxed(EmptyState.art(0.7), 97, 100), 32, "Inspector",
                     "The message inspector decodes data in WebSocket messages on the spot. Select the characters to decode.",
                     250, Theme.BG, EmptyState.learnMore());
@@ -2212,7 +2210,7 @@ public class MessageEditor extends JPanel {
             // Beside a request editor, the request being edited is the one described.
             if (paired != null && (req == null || req.raw().length == 0 || message.raw().length == 0)) req = paired.message;
             HttpMessage resp = message.isRequest() ? null : message;
-            // As the reference: beside a request that can be edited every request
+            // Beside a request that can be edited every request
             // section is listed, an empty one with a count of 0, since rows can be
             // added to it; elsewhere a section appears only when it has rows.
             listEmpty = paired != null && paired.editable;
@@ -2338,7 +2336,7 @@ public class MessageEditor extends JPanel {
         }
 
         /**
-         * The Selection widget's body, laid out as the reference's: a grey band
+         * The Selection widget's body: a grey band
          * headed "Selected text" with the text under it, then for each decoding
          * step a band naming the step and what it decodes to, and Cancel and
          * Apply changes where the message can be edited. The last step's text is
@@ -2391,7 +2389,7 @@ public class MessageEditor extends JPanel {
             private boolean canEdit() { return owner != null && owner.editable; }
 
             /**
-             * A value as the reference shows it: the text alone on white with no
+             * A value shown as the text alone on white with no
              * box round it, wrapped onto as many lines as it needs.
              */
             private JTextArea valueArea() {
@@ -2570,7 +2568,7 @@ public class MessageEditor extends JPanel {
             l.setFont(Ui.PLAIN);
             l.setForeground(Theme.TEXT);
             l.setHorizontalAlignment(SwingConstants.CENTER);
-            // 17px tall, as the reference's: the text keeps its place and the pill loses its last row.
+            // 17px tall: the text keeps its place and the pill loses its last row.
             l.setBorder(BorderFactory.createEmptyBorder(1, 9, 0, 9));
             l.setVerticalAlignment(SwingConstants.TOP);
             l.setOpaque(false);
@@ -2772,9 +2770,9 @@ public class MessageEditor extends JPanel {
     }
 
     /**
-     * Build the right-click menu. The items and their order are the
-     * reference's message editor menu; the tools only Open Suite sends to
-     * follow the reference's own, and what a view cannot do is left out.
+     * Build the right-click menu. The items keep a fixed order;
+     * the tools only Open Suite sends to
+     * follow the standard ones, and what a view cannot do is left out.
      */
     public JPopupMenu buildMenu() {
         JPopupMenu menu = new JPopupMenu();
@@ -2796,11 +2794,11 @@ public class MessageEditor extends JPanel {
             menu.addSeparator();
         }
 
-        // Send to each tool, the reference's in its order, then the collaborator payload.
+        // Send to each tool, the standard ones in order, then the collaborator payload.
         boolean anySend = false;
         if (ctx != null) {
             List<String> sinks = ctx.sinkNames(), ordered = new ArrayList<>();
-            // A WebSocket message goes to Repeater, Comparer and Decoder only, as the reference offers.
+            // A WebSocket message goes to Repeater, Comparer and Decoder only.
             List<String> offered = headerless ? List.of("repeater", "comparer", "decoder")
                     : List.of("intruder", "repeater", "sequencer", "comparer", "decoder", "organizer");
             for (String t : offered) if (sinks.contains(t)) ordered.add(t);
@@ -2883,7 +2881,7 @@ public class MessageEditor extends JPanel {
             String sel = activeText().getSelectedText();
             JMenu convert = new JMenu("Convert selection");
             convert.setFont(Ui.PLAIN);
-            convert.setEnabled(sel != null && !sel.isEmpty());   // only with a selection, as the reference
+            convert.setEnabled(sel != null && !sel.isEmpty());   // only with a selection
 
             JMenu url = sub("URL");
             conv(url, "URL-decode", Convert::urlDecode);
@@ -3099,7 +3097,7 @@ public class MessageEditor extends JPanel {
                 message.isRequest() ? (relatedResponse == null ? null : relatedResponse.get()) : message);
     }
 
-    /** The items the reference's menu marks with an icon, and the icon each carries. */
+    /** The menu items marked with an icon, and the icon each carries. */
     private static final java.util.Map<String, java.util.function.BiFunction<Integer, Color, Icon>> MENU_ICONS = java.util.Map.ofEntries(
             java.util.Map.entry("Insert Collaborator payload", Glyphs::ringPlus),
             java.util.Map.entry("Change request method", Glyphs::swap),

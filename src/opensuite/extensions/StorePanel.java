@@ -16,8 +16,7 @@ import java.util.Locale;
  * Extensions > Store: a searchable list of the engine's marketplace add-ons on
  * the left and the selected add-on's detail card on the right: name and authors,
  * version and update date (when known), description, features, usage, source
- * and estimated system impact, with Install at the top. Laid out as the
- * reference's store is. Ratings and popularity are left out: the marketplace
+ * and estimated system impact, with Install at the top. Ratings and popularity are left out: the marketplace
  * publishes neither. An installed add-on is removed on the Installed tab.
  */
 public final class StorePanel extends JPanel {
@@ -75,8 +74,8 @@ public final class StorePanel extends JPanel {
                 "The store lists the scan engine's add-ons from the ZAP marketplace. Install downloads one, with anything it needs, "
                 + "and adds it to the engine; Reinstall fetches its latest version again. An add-on you installed is removed on the Installed tab. "
                 + "The three dots hold the table's layout, Refresh list, and Import add-on file for a .zap file you already have.");
-        // Filter at the left, as the reference has it. Its choices there are Featured, Recently updated and
-        // the maker's own; the marketplace says nothing of the first two, so the one that can be told is offered.
+        // Filter at the left. Of Featured, Recently updated and the maker's own, the marketplace
+        // says nothing of the first two, so the one that can be told is offered.
         JButton filterButton = new JButton("Filter", Glyphs.funnel(15, Theme.TEXT));
         filterButton.setFont(Ui.PLAIN);
         filterButton.setFocusPainted(false);
@@ -212,7 +211,7 @@ public final class StorePanel extends JPanel {
         detail.repaint();
     }
 
-    /** The detail card, laid out top to bottom like the reference store. */
+    /** The detail card, laid out top to bottom. */
     private JComponent card(Catalogue.Entry x) {
         JPanel col = new JPanel();
         col.setLayout(new BoxLayout(col, BoxLayout.Y_AXIS));
@@ -246,7 +245,7 @@ public final class StorePanel extends JPanel {
             b.setEnabled(false);
             actions.add(b);
         } else {
-            // As the reference has it: Install, and Reinstall once installed. Removing is done on the Installed tab.
+            // Install, and Reinstall once installed. Removing is done on the Installed tab.
             boolean have = installed.contains(x.id());
             JButton b = Ui.primaryButton(busy ? "Installing..." : have ? "Reinstall" : "Install", have
                     ? "Download this add-on from the ZAP marketplace again, in its latest version"
@@ -477,7 +476,7 @@ public final class StorePanel extends JPanel {
 
     private final class ListModel extends AbstractTableModel {
         @Override public int getRowCount() { return shown.size(); }
-        // The reference's columns, less the ones there is nothing to fill with: rating, popularity, last updated, detail.
+        // The columns, less the ones there is nothing to fill with: rating, popularity, last updated, detail.
         @Override public int getColumnCount() { return 3; }
         @Override public String getColumnName(int c) { return c == 0 ? "Name" : c == 1 ? "Author" : "Installed"; }
         @Override public Class<?> getColumnClass(int c) { return c == 2 ? Boolean.class : String.class; }

@@ -55,7 +55,7 @@ public class ProxyListener implements Serializable {
         };
     }
 
-    /** "127.0.0.1:8080", as the reference labels a listener. */
+    /** "127.0.0.1:8080", the label of a listener. */
     public String interfaceLabel() { return bindHost() + ":" + port; }
 
     public String redirectLabel() {

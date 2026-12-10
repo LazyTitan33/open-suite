@@ -160,7 +160,7 @@ public class ResultsWindow extends JFrame {
         outer.setBorder(null);
         Ui.balance(outer, 0.2255);
 
-        // Two bars, as in the reference: what is kept, with the switch that
+        // Two bars: what is kept, with the switch that
         // applies it, then what is shown, with the table's menu.
         captureButton.addActionListener(e -> askFilter(true));
         viewButton.addActionListener(e -> askFilter(false));

@@ -686,7 +686,7 @@ public final class ZapScanner {
         private void setUp() {
             if (setUp) return;
             setUp = true;
-            // One job is one task, as in the reference: the card that said it was
+            // One job is one task: the card that said it was
             // crawling now says it is auditing and carries the issue counts.
             task.setType(ScanTask.Type.AUDIT);
             try {
@@ -1342,8 +1342,8 @@ public final class ZapScanner {
                 // and parameter, each with its own proof. A passive finding has no
                 // such payload: it is a site-wide condition (a missing header, a
                 // cookie flag, a disclosed value), so keep one per host and gather
-                // the affected paths into it, the way the reference tools group a
-                // repeated finding rather than listing it once per URL.
+                // the affected paths into it, grouping a repeated
+                // finding rather than listing it once per URL.
                 .dedupe(nz(ZapApi.str(a, "attack")).isEmpty() ? Issue.Dedupe.SITE : Issue.Dedupe.PARAM);
 
         JsonValue tags = a.get("tags");

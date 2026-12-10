@@ -21,8 +21,8 @@ public class SuiteFrame extends JFrame implements ToolHost {
 
     /**
      * The main tab strip. The right end of its tab row is kept clear for the
-     * top-right tool icons (browser, console, search, settings), as in the
-     * reference. The reserve is an empty right border, which is what the
+     * top-right tool icons (browser, console, search, settings).
+     * The reserve is an empty right border, which is what the
      * scrolling tab layout sizes its tab viewport and scroll buttons from; the
      * content area is widened back by the same amount so pages still fill the
      * window. Re-applied on updateUI so it survives a theme switch.
@@ -129,7 +129,7 @@ public class SuiteFrame extends JFrame implements ToolHost {
             Taskbar.getTaskbar().setIconImage(AppIcon.images().stream().max(java.util.Comparator.comparingInt(java.awt.image.BufferedImage::getWidth)).orElseThrow());
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         tabs.setFont(Ui.PLAIN);
-        // One compact row, as in the reference: tabs keep their natural width and
+        // One compact row: tabs keep their natural width and
         // never wrap onto a second row (which would stretch them to fill the
         // width). On a narrow window the row scrolls instead.
         tabs.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
@@ -181,7 +181,7 @@ public class SuiteFrame extends JFrame implements ToolHost {
         p.setBackground(Theme.CHROME);
         p.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(1, 0, 0, 0, Theme.BORDER), Ui.pad(0, 13, 0, 14)));
-        // 40px in all, as the reference: a hairline, the strip, and the
+        // 40px in all: a hairline, the strip, and the
         // window's own 1px edge beneath it when the title bar is merged.
         p.setPreferredSize(new Dimension(10, ctx.settings().getBool("ui.mergeTitleBar", !opensuite.core.Os.MAC) ? Ui.tall(39) : Ui.tall(40)));
         statusLabel.setFont(Ui.PLAIN);
@@ -286,7 +286,7 @@ public class SuiteFrame extends JFrame implements ToolHost {
         memoryInfo.setToolTipText(tip);
     }
 
-    /** A byte count as the reference writes it: "149.8MB" below a gigabyte, "15.61GB" above. */
+    /** A byte count written as "149.8MB" below a gigabyte, "15.61GB" above. */
     static String memory(long bytes) {
         double mb = bytes / (1024.0 * 1024.0);
         if (mb >= 1024) return String.format(java.util.Locale.ROOT, "%.2fGB", mb / 1024.0);
@@ -345,7 +345,7 @@ public class SuiteFrame extends JFrame implements ToolHost {
         for (ToolModule m : modules) installTab(m);
 
         // The event log and the issue list slide open at the bottom of the window
-        // from the status bar links, as in the reference; neither is a tab.
+        // from the status bar links; neither is a tab.
         alertsPanel = new AlertsPanel(ctx);
         issuesPanel = new IssuesPanel(ctx);
 
@@ -397,7 +397,7 @@ public class SuiteFrame extends JFrame implements ToolHost {
     private void installTab(ToolModule m) {
         ToolModule.Tab[] mt = m.tabs();
         if ("scanner".equals(m.name())) {
-            // Scan checks live under Settings in the reference layout, not on the tab strip.
+            // Scan checks live under Settings, not on the tab strip.
             final ToolModule.Tab[] st = mt;
             SettingsDialog.register("Scanner", () -> {
                 JTabbedPane inner = new JTabbedPane();
@@ -427,7 +427,7 @@ public class SuiteFrame extends JFrame implements ToolHost {
     private void buildMenus() {
         menuBar.removeAll();
 
-        // The reference's entries in the reference's order; what only Open Suite has comes after them.
+        // The standard entries in their order; what only Open Suite has comes after them.
         JMenu suite = new JMenu("Open Suite");
         suite.setFont(Ui.PLAIN);
         addItem(suite, "Search", e -> new SearchWindow(ctx).setVisible(true));
@@ -465,7 +465,7 @@ public class SuiteFrame extends JFrame implements ToolHost {
         view.setFont(Ui.PLAIN);
         addItem(view, "Restore default tab layout", e -> { if (bottomShowing != null) toggleBottom(bottomShowing, null); tabs.setSelectedIndex(0); });
         view.addSeparator();
-        // The tools by name, alphabetically, as the reference lists them.
+        // The tools by name, alphabetically.
         java.util.TreeMap<String, Integer> byName = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
         for (int i = 0; i < tabs.getTabCount(); i++) byName.put(capitalise(plainTitle(tabs.getTitleAt(i))), i);
         for (java.util.Map.Entry<String, Integer> t : byName.entrySet()) {
@@ -627,8 +627,8 @@ public class SuiteFrame extends JFrame implements ToolHost {
     }
 
     /**
-     * The tab strip with the top-right tool icons on its tab row, as in the
-     * reference: a globe (browser), a console, a magnifier (search) and a gear
+     * The tab strip with the top-right tool icons on its tab row:
+     * a globe (browser), a console, a magnifier (search) and a gear
      * (settings). The tab UI reserves the right end of the row for them, so the
      * tabs wrap before that point and never sit under the icons. The globe
      * opens the browser, the console the command palette, the magnifier the

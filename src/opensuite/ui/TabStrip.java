@@ -41,8 +41,8 @@ public final class TabStrip {
     }
 
     /**
-     * The deeper shade of a group's colour the reference draws its outline, the lines between its
-     * tabs, its folder and its count's badge in.
+     * The deeper shade of a group's colour for its outline, the lines between its
+     * tabs, its folder and its count's badge.
      */
     public static Color groupLine(Color c) { return Theme.shade(c, 0.89f); }
 
@@ -170,7 +170,7 @@ public final class TabStrip {
     }
 
     /**
-     * Rename a closable tab where it stands, as the reference does: its title
+     * Rename a closable tab where it stands: its title
      * becomes a text box in the tab itself. Enter, or a click elsewhere, keeps
      * the new name; Escape, or an empty name, keeps the old one.
      */
@@ -186,7 +186,7 @@ public final class TabStrip {
         JLabel l = label;
         Component tab = tabs.getComponentAt(index);
         String before = tabs.getTitleAt(index);
-        // The tab keeps its look, as the reference's does: the name alone becomes
+        // The tab keeps its look: the name alone becomes
         // editable, with no box round it, and the close mark stays where it is.
         JTextField f = new JTextField(before);
         f.setFont(l.getFont());
@@ -306,7 +306,7 @@ public final class TabStrip {
                     int p = tabs.indexOfComponent(plusBody);
                     java.awt.Rectangle r = p < 0 ? null : tabs.getBoundsAt(p);
                     JPopupMenu m = plusMenu.get();
-                    // The menu opens over the "+" itself, as the reference's does.
+                    // The menu opens over the "+" itself.
                     if (m != null && r != null && tabs.isShowing()) m.show(tabs, r.x, r.y);
                     // Opening the menu adds nothing: go back to the tab that was shown.
                     if (back != null && back.getParent() == tabs) tabs.setSelectedComponent(back);

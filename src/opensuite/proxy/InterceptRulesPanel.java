@@ -8,7 +8,7 @@ import java.awt.*;
 import java.util.List;
 
 /**
- * One interception rule chain, laid out as the reference draws it: the
+ * One interception rule chain: the
  * "intercept based on these rules" switch with a note when master interception
  * is off, an Add / Edit / Remove / Up / Down column at the left of the table,
  * and the chain itself across it.
@@ -78,7 +78,7 @@ final class InterceptRulesPanel extends JPanel {
                         opensuite.ui.Sections.withArrow(Ui.scroll(table), 516, 150))), BorderLayout.CENTER);
     }
 
-    /** The reference says so in red beside the switch when nothing is being held. */
+    /** Said in red beside the switch when nothing is being held. */
     private void refreshMasterNote(ProxyServer server) {
         masterNote.setText(server.interceptingEnabled ? "" : "Master interception is turned off");
     }
