@@ -122,7 +122,7 @@ public final class SessionTest {
             sm.beforeSend("repeater", svc, req);
             Expect.equal(req.header("Authorization"), "Basic Ym9iOnMzY3JldA==", "Basic, replacing the old one");
             Expect.equal(req.headerText().split("(?i)authorization:", -1).length, 2, "one Authorization header");
-            // A later rule overrides an earlier one, as in Burp.
+            // A later rule overrides an earlier one.
             SessionRule bearer = new SessionRule();
             bearer.useCookieJar = false; bearer.auth = SessionRule.Auth.BEARER; bearer.authSecret = " tok123 ";
             sm.rules().add(bearer);
